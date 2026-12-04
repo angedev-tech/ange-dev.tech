@@ -1,27 +1,27 @@
-html.cursor-hyper-ripple-enabled,
-html.cursor-hyper-ripple-enabled body,
-html.cursor-hyper-ripple-enabled body * {
-  cursor: none !important;
-}
+@media (hover: hover) and (pointer: fine) {
 
-html.cursor-hyper-ripple-enabled input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-html.cursor-hyper-ripple-enabled textarea {
-  cursor: text !important;
-}
+  html.cursor-hyper-ripple-enabled,
+  html.cursor-hyper-ripple-enabled body,
+  html.cursor-hyper-ripple-enabled body * {
+    cursor: none !important;
+  }
 
-html.cursor-hyper-ripple-enabled select,
-html.cursor-hyper-ripple-enabled input[type="button"],
-html.cursor-hyper-ripple-enabled input[type="submit"],
-html.cursor-hyper-ripple-enabled input[type="reset"],
-html.cursor-hyper-ripple-enabled input[type="checkbox"],
-html.cursor-hyper-ripple-enabled input[type="radio"],
-html.cursor-hyper-ripple-enabled input[type="file"] {
-  cursor: auto !important;
-}
+  html.cursor-hyper-ripple-enabled input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  html.cursor-hyper-ripple-enabled textarea,
+  html.cursor-hyper-ripple-enabled [contenteditable],
+  html.cursor-hyper-ripple-enabled [contenteditable] * {
+    cursor: text !important;
+  }
 
-html.cursor-hyper-ripple-enabled [contenteditable],
-html.cursor-hyper-ripple-enabled [contenteditable] * {
-  cursor: text !important;
+  html.cursor-hyper-ripple-enabled select,
+  html.cursor-hyper-ripple-enabled input[type="button"],
+  html.cursor-hyper-ripple-enabled input[type="submit"],
+  html.cursor-hyper-ripple-enabled input[type="reset"],
+  html.cursor-hyper-ripple-enabled input[type="checkbox"],
+  html.cursor-hyper-ripple-enabled input[type="radio"],
+  html.cursor-hyper-ripple-enabled input[type="file"] {
+    cursor: auto !important;
+  }
 }
 
 .cursor-hyper-ripple {
@@ -107,22 +107,14 @@ html.cursor-hyper-ripple-enabled [contenteditable] * {
   }
 }
 
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  html.cursor-hyper-ripple-enabled,
-  html.cursor-hyper-ripple-enabled body,
-  html.cursor-hyper-ripple-enabled body * {
-    cursor: auto !important;
-  }
-
-  html.cursor-hyper-ripple-enabled input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-  html.cursor-hyper-ripple-enabled textarea,
-  html.cursor-hyper-ripple-enabled [contenteditable],
-  html.cursor-hyper-ripple-enabled [contenteditable] * {
-    cursor: text !important;
-  }
+@media (prefers-reduced-motion: reduce) {
 
   .cursor-hyper-ripple,
   .cursor-hyper-ripple__ring {
     display: none !important;
   }
+}
+
+@media screen {
+  
 }

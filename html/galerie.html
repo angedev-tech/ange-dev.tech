@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Galerie photo d’Angelo Koffi : événements tech, rencontres, apprentissage et portraits." />
+  <title>Galerie | Angedev.tech</title>
+  <link rel="canonical" href="https://ange-dev-tech.vercel.app/html/galerie.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Galerie | Angedev.tech" />
+  <meta property="og:description" content="Retrouvez les moments forts du parcours d’Angelo Koffi en photos et en vidéo." />
+  <meta property="og:url" content="https://ange-dev-tech.vercel.app/html/galerie.html" />
+  <meta property="og:image" content="https://ange-dev-tech.vercel.app/images/portrait-angelo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+  <link rel="stylesheet" href="../css/galerie.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/showcases-3d.css" />
+  <link rel="stylesheet" href="../assets/css/cursor.css" />
+</head>
+<body data-page="galerie">
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="../index.html" class="nav__logo" aria-label="Angedev.tech, accueil">
+        <img src="../images/logos/logo-angelo.jpg" alt="Logo Angedev.tech" />
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__list" id="navList">
+        <li><a href="../index.html" class="nav__link" data-page="accueil">Accueil</a></li>
+        <li><a href="galerie.html" class="nav__link nav__link--active" data-page="galerie">Galerie</a></li>
+        <li><a href="portfolio.html" class="nav__link" data-page="portfolio">Projets</a></li>
+        <li><a href="contact.html" class="nav__link nav__link--cta" data-page="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="gallery-page">
+    <section class="gallery-intro" aria-labelledby="gallery-title">
+      <div class="container gallery-intro__inner">
+        <p class="gallery-kicker"><span></span> Instants choisis · Lomé, Togo</p>
+        <h1 id="gallery-title">Des rencontres,<br /><span>des idées en mouvement.</span></h1>
+        <p class="gallery-intro__text">Un regard sur mon parcours : événements tech, moments de partage et coulisses de l’apprentissage.</p>
+        <a class="gallery-intro__link" href="#souvenirs">Explorer la galerie <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+        <div class="gallery-intro__note" aria-hidden="true">
+          <span>Galerie personnelle</span>
+          <span>2026 — aujourd’hui</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase-gallery-section" aria-labelledby="gallery-certificates-title">
+      <div class="container">
+        <div class="gallery-heading">
+          <div>
+            <p class="gallery-kicker">Parcours &amp; formations</p>
+            <h2 id="gallery-certificates-title">Certificats et attestations</h2>
+          </div>
+          <a class="gallery-intro__link" href="certification.html">Voir toutes les certifications
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="showcase-3d" data-showcase="certificates" data-asset-base="../" role="region"
+          aria-roledescription="carrousel" aria-label="Présentation 3D de mes certificats">
+          <div class="showcase-3d__stage" data-showcase-stage>
+            <div class="showcase-3d__fallback">
+              <article class="showcase-3d__fallback-card">
+                <img src="../images/certifications/freecodecamp.png" alt="Certificat freeCodeCamp en conception web responsive" />
+                <h3>Conception Web réactive héritée V8</h3>
+                <p>freeCodeCamp · 25 juin 2026</p>
+              </article>
+              <article class="showcase-3d__fallback-card">
+                <img src="../images/certifications/hacking-project.png" alt="Attestation de fin de parcours The Hacking Project" />
+                <h3>Attestation de fin de parcours</h3>
+                <p>The Hacking Project · 2–20 mars 2026</p>
+              </article>
+              <article class="showcase-3d__fallback-card">
+                <img src="../images/certifications/simplilearn-full-stack.png" alt="Certificat Full-Stack Development 101" />
+                <h3>Full-Stack Development 101</h3>
+                <p>Simplilearn SkillUp · 9 août 2026</p>
+              </article>
+              <article class="showcase-3d__fallback-card">
+                <img src="../images/certifications/github-copilot-fundamentals.png" alt="Certificat GitHub Copilot Fundamentals" />
+                <h3>GitHub Copilot Fundamentals</h3>
+                <p>Simplilearn SkillUp · 15 août 2026</p>
+              </article>
+              <article class="showcase-3d__fallback-card">
+                <img src="../images/certifications/hacktoberfest-2026.png" alt="Certificat de participation Hacktoberfest 2026" />
+                <h3>Hacktoberfest Hack Day Lomé</h3>
+                <p>24 octobre 2026</p>
+              </article>
+              <article class="showcase-3d__fallback-card">
+                <img src="../images/certifications/dev3pack-hackathon-certificate-8gpfttgy7juc.png" alt="Attestation de participation au Dev3pack Global Hackathon" />
+                <h3>Dev3pack Global Hackathon</h3>
+                <p>Built Solana Academy · novembre 2026</p>
+              </article>
+            </div>
+          </div>
+          <div class="showcase-3d__controls" data-showcase-controls hidden>
+            <button type="button" class="showcase-3d__arrow" data-showcase-previous aria-label="Certificat précédent">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </button>
+            <div class="showcase-3d__pagination" data-showcase-pagination role="group" aria-label="Choisir un certificat"></div>
+            <button type="button" class="showcase-3d__arrow" data-showcase-next aria-label="Certificat suivant">
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <p class="showcase-3d__status" data-showcase-status aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="souvenirs" aria-labelledby="gallery-section-title">
+      <div class="container">
+        <div class="gallery-heading">
+          <div>
+            <p class="gallery-kicker">Carnet visuel</p>
+            <h2 id="gallery-section-title">Moments capturés</h2>
+          </div>
+          <p>Chaque image raconte une étape, une rencontre ou une expérience partagée.</p>
+        </div>
+
+        <div class="gallery-filters" role="group" aria-label="Filtrer les photos">
+          <button type="button" class="gallery-filter is-active" data-gallery-filter="all" aria-pressed="true">Tout voir</button>
+          <button type="button" class="gallery-filter" data-gallery-filter="events" aria-pressed="false">Événements</button>
+          <button type="button" class="gallery-filter" data-gallery-filter="community" aria-pressed="false">Communauté</button>
+          <button type="button" class="gallery-filter" data-gallery-filter="portraits" aria-pressed="false">Portraits</button>
+        </div>
+
+        <div class="gallery-grid" data-gallery-grid>
+          <article class="gallery-card gallery-card--featured" data-gallery-category="events">
+            <button type="button" class="gallery-card__open" data-gallery-image="../images/galerie/DSC_0510.jpg"
+              data-gallery-alt="Photo de groupe devant la bannière du Tdev Festival 2026" aria-label="Agrandir : groupe au Tdev Festival 2026">
+              <img src="../images/galerie/DSC_0510.jpg" alt="Photo de groupe devant la bannière du Tdev Festival 2026" loading="lazy" decoding="async" />
+              <span class="gallery-card__expand" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </button>
+            <div class="gallery-card__caption"><span>Événement</span><h3>Tdev Festival 2026</h3></div>
+          </article>
+
+          <article class="gallery-card" data-gallery-category="events">
+            <button type="button" class="gallery-card__open" data-gallery-image="../images/galerie/DSC_0336.jpg"
+              data-gallery-alt="Mur de messages du Tdev Festival 2026" aria-label="Agrandir : mur de messages du Tdev Festival">
+              <img src="../images/galerie/DSC_0336.jpg" alt="Mur de messages du Tdev Festival 2026" loading="lazy" decoding="async" />
+              <span class="gallery-card__expand" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </button>
+            <div class="gallery-card__caption"><span>Événement</span><h3>Un mur, mille idées</h3></div>
+          </article>
+
+          <article class="gallery-card" data-gallery-category="events">
+            <button type="button" class="gallery-card__open" data-gallery-image="../images/galerie/DSC_0409.jpg"
+              data-gallery-alt="Participants réunis pendant une présentation du Tdev Festival" aria-label="Agrandir : présentation au Tdev Festival">
+              <img src="../images/galerie/DSC_0409.jpg" alt="Participants réunis pendant une présentation du Tdev Festival" loading="lazy" decoding="async" />
+              <span class="gallery-card__expand" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </button>
+            <div class="gallery-card__caption"><span>Événement</span><h3>Apprendre ensemble</h3></div>
+          </article>
+
+          <article class="gallery-card" data-gallery-category="community">
+            <button type="button" class="gallery-card__open" data-gallery-image="../images/galerie/DSC_0435.jpg"
+              data-gallery-alt="Vue d’ensemble des participants dans la salle du festival" aria-label="Agrandir : participants au festival">
+              <img src="../images/galerie/DSC_0435.jpg" alt="Vue d’ensemble des participants dans la salle du festival" loading="lazy" decoding="async" />
+              <span class="gallery-card__expand" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </button>
+            <div class="gallery-card__caption"><span>Communauté</span><h3>La communauté réunie</h3></div>
+          </article>
+
+          <article class="gallery-card" data-gallery-category="community">
+            <button type="button" class="gallery-card__open" data-gallery-image="../images/galerie/DSC_0461.jpg"
+              data-gallery-alt="Participants applaudissant pendant une session" aria-label="Agrandir : applaudissements pendant une session">
+              <img src="../images/galerie/DSC_0461.jpg" alt="Participants applaudissant pendant une session" loading="lazy" decoding="async" />
+              <span class="gallery-card__expand" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </button>
+            <div class="gallery-card__caption"><span>Communauté</span><h3>Un moment de partage</h3></div>
+          </article>
+
+          <article class="gallery-card" data-gallery-category="portraits">
+            <button type="button" class="gallery-card__open" data-gallery-image="../images/galerie/IMG-20261122-WA0074.jpg"
+              data-gallery-alt="Portrait d’Angelo devant la bannière du Tdev Festival" aria-label="Agrandir : portrait devant la bannière du festival">
+              <img src="../images/galerie/IMG-20261122-WA0074.jpg" alt="Portrait d’Angelo devant la bannière du Tdev Festival" loading="lazy" decoding="async" />
+              <span class="gallery-card__expand" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </button>
+            <div class="gallery-card__caption"><span>Portrait</span><h3>Souvenir du festival</h3></div>
+          </article>
+
+          <article class="gallery-card" data-gallery-category="community">
+            <button type="button" class="gallery-card__open" data-gallery-image="../images/galerie/DSC_0721%20(1).jpg"
+              data-gallery-alt="Rencontre entre participants pendant le Tdev Festival" aria-label="Agrandir : rencontre pendant le festival">
+              <img src="../images/galerie/DSC_0721%20(1).jpg" alt="Rencontre entre participants pendant le Tdev Festival" loading="lazy" decoding="async" />
+              <span class="gallery-card__expand" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </button>
+            <div class="gallery-card__caption"><span>Communauté</span><h3>Faire connaissance</h3></div>
+          </article>
+
+          <article class="gallery-card" data-gallery-category="community">
+            <button type="button" class="gallery-card__open" data-gallery-image="../images/galerie/DSC_0722%20(1).jpg"
+              data-gallery-alt="Participants échangent dans la salle du festival" aria-label="Agrandir : échanges entre participants">
+              <img src="../images/galerie/DSC_0722%20(1).jpg" alt="Participants échangent dans la salle du festival" loading="lazy" decoding="async" />
+              <span class="gallery-card__expand" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </button>
+            <div class="gallery-card__caption"><span>Communauté</span><h3>Échanges et rencontres</h3></div>
+          </article>
+
+          <article class="gallery-card" data-gallery-category="community">
+            <button type="button" class="gallery-card__open" data-gallery-image="../images/galerie/DSC_0835.jpg"
+              data-gallery-alt="Participant attentif pendant une présentation" aria-label="Agrandir : participant pendant une présentation">
+              <img src="../images/galerie/DSC_0835.jpg" alt="Participant attentif pendant une présentation" loading="lazy" decoding="async" />
+              <span class="gallery-card__expand" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </button>
+            <div class="gallery-card__caption"><span>Communauté</span><h3>Écouter, apprendre, avancer</h3></div>
+          </article>
+
+          <article class="gallery-card" data-gallery-category="portraits">
+            <button type="button" class="gallery-card__open" data-gallery-image="../images/portrait-angelo.jpg"
+              data-gallery-alt="Portrait professionnel d’Angelo Koffi" aria-label="Agrandir : portrait professionnel d’Angelo Koffi">
+              <img src="../images/portrait-angelo.jpg" alt="Portrait professionnel d’Angelo Koffi" loading="lazy" decoding="async" />
+              <span class="gallery-card__expand" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </button>
+            <div class="gallery-card__caption"><span>Portrait</span><h3>Angelo Koffi</h3></div>
+          </article>
+
+          <article class="gallery-card" data-gallery-category="portraits">
+            <button type="button" class="gallery-card__open" data-gallery-image="../images/photo1.jpg"
+              data-gallery-alt="Angelo Koffi, développeur web front-end" aria-label="Agrandir : Angelo Koffi, développeur web">
+              <img src="../images/photo1.jpg" alt="Angelo Koffi, développeur web front-end" loading="lazy" decoding="async" />
+              <span class="gallery-card__expand" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </button>
+            <div class="gallery-card__caption"><span>Portrait</span><h3>En chemin</h3></div>
+          </article>
+
+          <article class="gallery-card" data-gallery-category="portraits">
+            <button type="button" class="gallery-card__open" data-gallery-image="../images/photo2.jpg"
+              data-gallery-alt="Portrait d’Angelo Koffi" aria-label="Agrandir : portrait d’Angelo Koffi">
+              <img src="../images/photo2.jpg" alt="Portrait d’Angelo Koffi" loading="lazy" decoding="async" />
+              <span class="gallery-card__expand" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </button>
+            <div class="gallery-card__caption"><span>Portrait</span><h3>En toute simplicité</h3></div>
+          </article>
+
+          <article class="gallery-card" data-gallery-category="community">
+            <button type="button" class="gallery-card__open" data-gallery-image="../images/photo3.jpg"
+              data-gallery-alt="Angelo Koffi dans son environnement de travail" aria-label="Agrandir : Angelo dans son environnement de travail">
+              <img src="../images/photo3.jpg" alt="Angelo Koffi dans son environnement de travail" loading="lazy" decoding="async" />
+              <span class="gallery-card__expand" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </button>
+            <div class="gallery-card__caption"><span>Apprentissage</span><h3>Dans mon environnement</h3></div>
+          </article>
+
+          <article class="gallery-card" data-gallery-category="portraits">
+            <button type="button" class="gallery-card__open" data-gallery-image="../images/photo4.jpg"
+              data-gallery-alt="Portrait d’Angelo Koffi" aria-label="Agrandir : portrait d’Angelo Koffi">
+              <img src="../images/photo4.jpg" alt="Portrait d’Angelo Koffi" loading="lazy" decoding="async" />
+              <span class="gallery-card__expand" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </button>
+            <div class="gallery-card__caption"><span>Portrait</span><h3>Un parcours en construction</h3></div>
+          </article>
+
+          <article class="gallery-card" data-gallery-category="community">
+            <button type="button" class="gallery-card__open" data-gallery-image="../images/galerie/IMG-20261128-WA0017.jpg"
+              data-gallery-alt="Moment de travail en équipe autour d’ordinateurs" aria-label="Agrandir : session de travail en équipe">
+              <img src="../images/galerie/IMG-20261128-WA0017.jpg" alt="Moment de travail en équipe autour d’ordinateurs" loading="lazy" decoding="async" />
+              <span class="gallery-card__expand" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </button>
+            <div class="gallery-card__caption"><span>Communauté</span><h3>Coder à plusieurs</h3></div>
+          </article>
+
+          <article class="gallery-card" data-gallery-category="portraits">
+            <button type="button" class="gallery-card__open" data-gallery-image="../images/galerie/IMG-20261128-WA0026(1).jpg"
+              data-gallery-alt="Portrait d’Angelo pendant une session de travail" aria-label="Agrandir : portrait pendant une session de travail">
+              <img src="../images/galerie/IMG-20261128-WA0026(1).jpg" alt="Portrait d’Angelo pendant une session de travail" loading="lazy" decoding="async" />
+              <span class="gallery-card__expand" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </button>
+            <div class="gallery-card__caption"><span>Portrait</span><h3>Au fil de l’apprentissage</h3></div>
+          </article>
+
+          <article class="gallery-card" data-gallery-category="community">
+            <button type="button" class="gallery-card__open" data-gallery-image="../images/galerie/IMG-20261128-WA0033.jpg"
+              data-gallery-alt="Travail informatique partagé autour d’une table" aria-label="Agrandir : travail partagé autour d’une table">
+              <img src="../images/galerie/IMG-20261128-WA0033.jpg" alt="Travail informatique partagé autour d’une table" loading="lazy" decoding="async" />
+              <span class="gallery-card__expand" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </button>
+            <div class="gallery-card__caption"><span>Communauté</span><h3>Construire ensemble</h3></div>
+          </article>
+
+          <article class="gallery-card" data-gallery-category="portraits">
+            <button type="button" class="gallery-card__open" data-gallery-image="../images/galerie/IMG-20261130-WA0011.jpg"
+              data-gallery-alt="Portrait d’Angelo à l’entrée du UniPod" aria-label="Agrandir : portrait à l’entrée du UniPod">
+              <img src="../images/galerie/IMG-20261130-WA0011.jpg" alt="Portrait d’Angelo à l’entrée du UniPod" loading="lazy" decoding="async" />
+              <span class="gallery-card__expand" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </button>
+            <div class="gallery-card__caption"><span>Portrait</span><h3>Au UniPod</h3></div>
+          </article>
+
+          <article class="gallery-card" data-gallery-category="community">
+            <button type="button" class="gallery-card__open" data-gallery-image="../images/galerie/IMG-20261130-WA0016.jpg"
+              data-gallery-alt="Photo de groupe devant le bâtiment UniPod" aria-label="Agrandir : groupe devant le UniPod">
+              <img src="../images/galerie/IMG-20261130-WA0016.jpg" alt="Photo de groupe devant le bâtiment UniPod" loading="lazy" decoding="async" />
+              <span class="gallery-card__expand" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </button>
+            <div class="gallery-card__caption"><span>Communauté</span><h3>Une équipe, une énergie</h3></div>
+          </article>
+
+          <article class="gallery-card gallery-card--video" data-gallery-category="events">
+            <video controls preload="metadata" playsinline poster="../images/galerie/DSC_0510.jpg"
+              aria-label="Vidéo souvenir du Tdev Festival 2026">
+              <source src="../images/galerie/VID-20261122-WA0082.mp4" type="video/mp4" />
+              Votre navigateur ne prend pas en charge la lecture vidéo.
+            </video>
+            <div class="gallery-card__caption"><span>Vidéo · Tdev Festival</span><h3>Un aperçu de l’ambiance</h3></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="gallery-lightbox" id="galleryLightbox" aria-label="Aperçu de la photo">
+    <button type="button" class="gallery-lightbox__close" data-lightbox-close aria-label="Fermer l’aperçu">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="gallery-lightbox__step gallery-lightbox__step--previous" data-lightbox-previous aria-label="Photo précédente">
+      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+    </button>
+    <img class="gallery-lightbox__image" src="" alt="" />
+    <button type="button" class="gallery-lightbox__step gallery-lightbox__step--next" data-lightbox-next aria-label="Photo suivante">
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    </button>
+    <p class="gallery-lightbox__counter" aria-live="polite"></p>
+  </dialog>
+
+  <footer class="footer"></footer>
+  <script src="../js/main.js"></script>
+  <script src="../js/galerie.js"></script>
+  <script src="../js/showcases-3d.js"></script>
+  <script src="../assets/js/cursor.js"></script>
+</body>
+</html>

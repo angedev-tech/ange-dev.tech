@@ -12,7 +12,7 @@ const navigationItems = [
   { label: 'Produits', href: `${pagePrefix}portfolio.html`, page: 'portfolio', icon: 'fa-cube' },
   { label: 'Services', href: `${pagePrefix}services.html`, page: 'services', icon: 'fa-gear' },
   { label: 'À propos', href: `${pagePrefix}a-propos.html`, page: 'apropos', icon: 'fa-user' },
-  { label: 'Galerie', href: `${pagePrefix}certification.html`, page: 'certification', icon: 'fa-image' },
+  { label: 'Galerie', href: `${pagePrefix}galerie.html`, page: 'galerie', icon: 'fa-image' },
   { label: 'Contact', href: `${pagePrefix}contact.html`, page: 'contact', icon: 'fa-envelope' }
 ];
 const savedTheme = (() => {
@@ -43,7 +43,7 @@ if (navList) {
   navList.innerHTML = navigationItems.map(({ label, href, page, icon }, index) =>
     `<li class="nav__item" style="--nav-order:${index}"><a href="${href}" class="nav__link" data-page="${page}"><i class="fa-solid ${icon}" aria-hidden="true"></i><span>${label}</span></a></li>`
   ).join('') +
-    `<li class="nav__actions"><button type="button" class="theme-toggle"></button><a href="${isHomePage ? 'pdf/' : '../pdf/'}cv_koffi_angelo_edemnawo.pdf" class="nav__link nav__link--cv" target="_blank" rel="noopener"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Télécharger mon CV</span></a></li>`;
+    `<li class="nav__actions"><button type="button" class="theme-toggle"></button></li>`;
   themeToggle = navList.querySelector('.theme-toggle');
   setTheme(document.documentElement.dataset.theme);
 }
@@ -108,7 +108,7 @@ if (footer) {
     { label: 'Produits', href: `${pagePrefix}portfolio.html` },
     { label: 'Services', href: `${pagePrefix}services.html` },
     { label: 'À propos', href: `${pagePrefix}a-propos.html` },
-    { label: 'Galerie', href: `${pagePrefix}certification.html` },
+    { label: 'Galerie', href: `${pagePrefix}galerie.html` },
     { label: 'Contact', href: `${pagePrefix}contact.html` }
   ];
   const moreLinks = [
@@ -168,7 +168,6 @@ if (footer) {
     <div class="footer__bottom">
       <div class="container footer__bottom-inner">
         <p>© ${new Date().getFullYear()} Angedev.tech. Tous droits réservés.</p>
-        <span class="footer__motto">Code <i aria-hidden="true"></i> Créer <i aria-hidden="true"></i> Innover</span>
         <button class="footer__back-to-top" id="backToTop" type="button" aria-label="Retour en haut"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
       </div>
     </div>
@@ -335,9 +334,254 @@ document.querySelectorAll('img:not([loading])').forEach((image) => {
 });
 
 const fadeEls = document.querySelectorAll('.service-card, .project-card, .goal-card, .testimonial-card, .stat-card');
-if ('IntersectionObserver' in window) {
+if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  fadeEls.forEach((element) => element.classList.add('visible'));
+} else {
   const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
     if (entry.isIntersecting) entry.target.classList.add('visible');
   }), { threshold: 0.1 });
-  fadeEls.forEach((element) => observer.observe(element));
+  fadeEls.forEach((element) => {
+    element.classList.add('scroll-reveal');
+    observer.observe(element);
+  });
 }
+
+/* ----------------------------------------------------------
+   GALERIE PHOTO DU HERO
+   Ajoutez ou retirez simplement un objet dans HERO_GALLERY_PHOTOS.
+   ---------------------------------------------------------- */
+const HERO_GALLERY_PHOTOS = [
+  {
+    src: 'images/portrait-angelo.jpg',
+    alt: 'Portrait professionnel d’Angelo Koffi'
+  },
+  {
+    src: 'images/photo1.jpg',
+    alt: 'Angelo Koffi, développeur web front-end'
+  },
+  {
+    src: 'images/photo2.jpg',
+    alt: 'Portrait d’Angelo Koffi'
+  },
+  {
+    src: 'images/photo3.jpg',
+    alt: 'Angelo Koffi dans son environnement de travail'
+  },
+  {
+    src: 'images/photo4.jpg',
+    alt: 'Portrait d’Angelo Koffi'
+  }
+];
+
+const HERO_GALLERY_OPTIONS = {
+  autoRotate: true,
+  autoRotateDelay: 6000,
+  transitionDelay: 220
+};
+
+function initHeroGallery() {
+  const gallery = document.querySelector('[data-hero-gallery]');
+  const photo = document.getElementById('heroPhoto');
+  const imageButton = document.getElementById('heroPhotoButton');
+  const previousButton = document.getElementById('heroPhotoPrevious');
+  const nextButton = document.getElementById('heroPhotoNext');
+  const fullscreenButton = document.getElementById('heroPhotoFullscreen');
+  const counter = document.getElementById('photoCounter');
+  const status = document.getElementById('heroPhotoStatus');
+  const lightbox = document.getElementById('heroPhotoLightbox');
+  const lightboxImage = document.getElementById('heroPhotoLightboxImage');
+  const lightboxPreviousButton = document.getElementById('heroPhotoLightboxPrevious');
+  const lightboxNextButton = document.getElementById('heroPhotoLightboxNext');
+  const lightboxCloseButton = document.getElementById('heroPhotoLightboxClose');
+
+  if (!gallery || !photo || !imageButton || !previousButton || !nextButton || !fullscreenButton || !counter || !status ||
+    !lightbox || !lightboxImage || !lightboxPreviousButton || !lightboxNextButton || !lightboxCloseButton) return;
+
+  let photos = HERO_GALLERY_PHOTOS.slice();
+  let currentIndex = 0;
+  let isChanging = false;
+  let autoRotateTimer = null;
+  let lastFocusedElement = null;
+  let wasInterrupted = false;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const getCurrentPhoto = () => photos[currentIndex];
+  const isLightboxOpen = () => !lightbox.hidden;
+
+  function updateControls() {
+    const hasMultiplePhotos = photos.length > 1;
+    previousButton.disabled = !hasMultiplePhotos;
+    nextButton.disabled = !hasMultiplePhotos;
+    fullscreenButton.disabled = photos.length === 0;
+    lightboxPreviousButton.disabled = !hasMultiplePhotos;
+    lightboxNextButton.disabled = !hasMultiplePhotos;
+  }
+
+  function updateCounter() {
+    const total = photos.length;
+    const current = total ? currentIndex + 1 : 0;
+    counter.textContent = `${current} / ${total}`;
+  }
+
+  function updatePhoto({ announce = true } = {}) {
+    const currentPhoto = getCurrentPhoto();
+    if (!currentPhoto) {
+      updateCounter();
+      updateControls();
+      if (announce) status.textContent = 'Aucune photo de la galerie n’est disponible.';
+      return;
+    }
+
+    photo.src = currentPhoto.src;
+    photo.alt = currentPhoto.alt;
+    lightboxImage.src = currentPhoto.src;
+    lightboxImage.alt = currentPhoto.alt;
+    updateCounter();
+    updateControls();
+
+    if (announce) {
+      status.textContent = `Photo ${currentIndex + 1} sur ${photos.length}.`;
+    }
+  }
+
+  function changePhoto(nextIndex, options = {}) {
+    if (isChanging || photos.length < 2) return;
+
+    currentIndex = (nextIndex + photos.length) % photos.length;
+    isChanging = true;
+    gallery.classList.add('is-changing');
+
+    window.setTimeout(() => {
+      updatePhoto(options);
+      gallery.classList.remove('is-changing');
+      isChanging = false;
+    }, reducedMotion ? 0 : HERO_GALLERY_OPTIONS.transitionDelay);
+  }
+
+  function showNext(options) {
+    changePhoto(currentIndex + 1, options);
+  }
+
+  function showPrevious(options) {
+    changePhoto(currentIndex - 1, options);
+  }
+
+  function stopAutoRotate() {
+    wasInterrupted = true;
+    if (autoRotateTimer) {
+      window.clearInterval(autoRotateTimer);
+      autoRotateTimer = null;
+    }
+  }
+
+  function startAutoRotate() {
+    if (!HERO_GALLERY_OPTIONS.autoRotate || reducedMotion || wasInterrupted || photos.length < 2) return;
+    autoRotateTimer = window.setInterval(() => showNext({ announce: false }), HERO_GALLERY_OPTIONS.autoRotateDelay);
+  }
+
+  function openLightbox() {
+    stopAutoRotate();
+    lastFocusedElement = document.activeElement;
+    lightbox.hidden = false;
+    document.body.classList.add('is-gallery-lightbox-open');
+    lightboxCloseButton.focus();
+  }
+
+  function closeLightbox() {
+    if (!isLightboxOpen()) return;
+    lightbox.hidden = true;
+    document.body.classList.remove('is-gallery-lightbox-open');
+    if (lastFocusedElement instanceof HTMLElement) lastFocusedElement.focus();
+  }
+
+  function preloadPhoto(photoItem) {
+    return new Promise((resolve) => {
+      const image = new Image();
+      image.onload = () => resolve(photoItem);
+      image.onerror = () => {
+        console.warn(`Image de galerie introuvable : ${photoItem.src}`);
+        resolve(null);
+      };
+      image.src = photoItem.src;
+    });
+  }
+
+  imageButton.addEventListener('click', () => {
+    stopAutoRotate();
+    showNext();
+  });
+  previousButton.addEventListener('click', () => {
+    stopAutoRotate();
+    showPrevious();
+  });
+  nextButton.addEventListener('click', () => {
+    stopAutoRotate();
+    showNext();
+  });
+  fullscreenButton.addEventListener('click', openLightbox);
+  lightboxPreviousButton.addEventListener('click', () => showPrevious());
+  lightboxNextButton.addEventListener('click', () => showNext());
+  lightboxCloseButton.addEventListener('click', closeLightbox);
+
+  gallery.addEventListener('focusin', stopAutoRotate);
+  gallery.addEventListener('pointerdown', stopAutoRotate, { once: true });
+
+  gallery.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') {
+      stopAutoRotate();
+      showPrevious();
+      event.preventDefault();
+    }
+    if (event.key === 'ArrowRight') {
+      stopAutoRotate();
+      showNext();
+      event.preventDefault();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!isLightboxOpen()) return;
+
+    if (event.key === 'Escape') {
+      closeLightbox();
+      return;
+    }
+    if (event.key === 'ArrowLeft') {
+      showPrevious();
+      event.preventDefault();
+      return;
+    }
+    if (event.key === 'ArrowRight') {
+      showNext();
+      event.preventDefault();
+      return;
+    }
+    if (event.key === 'Tab') {
+      const focusableElements = [...lightbox.querySelectorAll('button:not(:disabled)')];
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+      if (event.shiftKey && document.activeElement === firstElement) {
+        lastElement.focus();
+        event.preventDefault();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        firstElement.focus();
+        event.preventDefault();
+      }
+    }
+  });
+
+  lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  updatePhoto({ announce: false });
+  Promise.all(HERO_GALLERY_PHOTOS.map(preloadPhoto)).then((loadedPhotos) => {
+    const currentSource = getCurrentPhoto()?.src;
+    photos = loadedPhotos.filter(Boolean);
+    currentIndex = Math.max(0, photos.findIndex((photoItem) => photoItem.src === currentSource));
+    updatePhoto({ announce: false });
+    startAutoRotate();
+  });
+}
+
+initHeroGallery();

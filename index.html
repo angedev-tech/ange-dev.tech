@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Angedev.tech, développeur web front-end en formation : projets, compétences, certificats, services et collaboration." />
+  <meta name="description"
+    content="Angedev.tech, développeur web front-end en formation : projets, compétences, certificats, services et collaboration." />
   <title>Angedev.tech | Développeur web</title>
   <link rel="canonical" href="https://ange-dev-tech.vercel.app/" />
   <meta property="og:type" content="website" />
@@ -14,20 +16,22 @@
   <meta property="og:image" content="https://ange-dev-tech.vercel.app/images/portrait-angelo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
   <link rel="stylesheet" href="css/accueil.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/showcases-3d.css" />
   <link rel="stylesheet" href="assets/css/cursor.css" />
 </head>
+
 <body data-page="accueil">
   <!-- ========== HEADER — Bleu épinglé ========== -->
   <header class="header" id="header">
     <nav class="nav container">
-      <a href="index.html" class="nav__logo" >
-        <img
-          src="images/logos/logo-angelo.jpg"
-          alt="Logo Angedev.tech" />
+      <a href="index.html" class="nav__logo">
+        <img src="images/logos/logo-angelo.jpg" alt="Logo Angedev.tech" />
       </a>
 
       <button class="nav__toggle" id="navToggle" aria-label="Ouvrir le menu">
@@ -35,21 +39,17 @@
       </button>
 
       <ul class="nav__list" id="navList">
-        <li><a href="index.html" class="nav__link nav__link--active"
-             data-page="accueil">Accueil</a>
+        <li><a href="index.html" class="nav__link nav__link--active" data-page="accueil">Accueil</a>
         </li>
-        <li><a href="html/a-propos.html" class="nav__link"  data-page="apropos">À propos</a></li>
-        <li><a href="html/competences.html" class="nav__link"
-             data-page="competences">Compétences</a></li>
-        <li><a href="html/services.html" class="nav__link"  data-page="services">Services</a></li>
-        <li><a href="html/portfolio.html" class="nav__link"  data-page="portfolio">Portfolio</a>
+        <li><a href="html/a-propos.html" class="nav__link" data-page="apropos">À propos</a></li>
+        <li><a href="html/competences.html" class="nav__link" data-page="competences">Compétences</a></li>
+        <li><a href="html/services.html" class="nav__link" data-page="services">Services</a></li>
+        <li><a href="html/portfolio.html" class="nav__link" data-page="portfolio">Portfolio</a>
         </li>
         <li><a href="html/blog.html" class="nav__link" data-page="blog">Blog</a></li>
-        <li><a href="html/certification.html" class="nav__link"
-             data-page="certification">Certification</a></li>
-        <li><a href="html/parcours.html" class="nav__link"  data-page="parcours">Parcours</a></li>
-        <li><a href="html/contact.html" class="nav__link nav__link--cta"
-             data-page="contact">Contact</a></li>
+        <li><a href="html/certification.html" class="nav__link" data-page="certification">Certification</a></li>
+        <li><a href="html/parcours.html" class="nav__link" data-page="parcours">Parcours</a></li>
+        <li><a href="html/contact.html" class="nav__link nav__link--cta" data-page="contact">Contact</a></li>
       </ul>
     </nav>
   </header>
@@ -67,17 +67,22 @@
           </p>
 
           <div class="hero__actions">
-            <a href="html/portfolio.html" class="btn btn--primary"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Découvrir mes projets</a>
+                        <a href="html/portfolio.html" class="btn btn--primary"><i class="fa-solid fa-arrow-right"
+                aria-hidden="true"></i> Découvrir mes projets</a>
             <a href="html/demander-projet.html" class="btn btn--outline">Collaborer avec moi</a>
-            <a href="pdf/cv_koffi_angelo_edemnawo.pdf" class="hero__cv" target="_blank" rel="noopener">Voir mon CV <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
           </div>
 
         </div>
-
         <div class="hero__visual">
-          <div class="hero__portrait">
-            <img src="images/portrait-angelo.jpg" alt="Portrait d’Angelo Koffi" width="1254" height="1254" fetchpriority="high" decoding="async" />
-          </div>
+          <figure class="hero__portrait">
+            <img src="images/portrait-angelo.jpg" alt="Portrait professionnel d’Angelo Koffi"
+              width="1254" height="1254" fetchpriority="high" decoding="async" />
+            <figcaption class="hero__portrait-caption">
+              <span class="hero__status-dot" aria-hidden="true"></span>
+              <span>Angelo Koffi</span>
+              <span>Développeur web front-end</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
 
@@ -110,13 +115,15 @@
         <div class="home-about__content">
           <span class="section__eyebrow">À propos de moi</span>
           <h2 class="section__title" id="home-about-title">Le web comme espace de création et de partage.</h2>
-          <p>Je m’appelle Angélo Koffi EDEMNAWO. En formation en développement web, je construis des interfaces accessibles et responsive tout en approfondissant mes compétences en JavaScript.</p>
+          <p>Je m’appelle Angélo Koffi EDEMNAWO. En formation en développement web, je construis des interfaces
+            accessibles et responsive tout en approfondissant mes compétences en JavaScript.</p>
           <ul class="home-about__points">
             <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Intégration web avec HTML et CSS</li>
             <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Interfaces pensées pour le mobile</li>
             <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Apprentissage continu et travail soigné</li>
           </ul>
-          <a href="html/a-propos.html" class="btn btn--outline">En savoir plus <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a href="html/a-propos.html" class="btn btn--outline">En savoir plus <i class="fa-solid fa-arrow-right"
+              aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
@@ -128,14 +135,19 @@
             <span class="section__eyebrow">Portfolio</span>
             <h2 class="section__title">Des projets pensés pour l'impact</h2>
           </div>
-          <a href="html/portfolio.html" class="btn btn--outline" >Voir tout le portfolio</a>
+          <a href="html/portfolio.html" class="btn btn--outline">Voir tout le portfolio</a>
         </div>
 
-        <div class="home-portfolio__grid">
+        <div class="showcase-3d" data-showcase="projects" data-asset-base="" role="region"
+          aria-roledescription="carrousel" aria-label="Présentation 3D de mes projets">
+          <div class="showcase-3d__stage" data-showcase-stage>
+            <div class="home-portfolio__grid">
           <article class="home-project-card home-project-card--featured">
             <div class="home-project-card__media">
-              <img src="images/projet-youthconnect-apercu.png" alt="Page d’accueil du projet YouthConnect" loading="lazy" decoding="async" />
-              <span class="home-project-card__status"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> En ligne</span>
+              <img src="images/projet-youthconnect-apercu.png" alt="Page d’accueil du projet YouthConnect"
+                loading="lazy" decoding="async" />
+              <span class="home-project-card__status"><i class="fa-solid fa-arrow-up-right-from-square"
+                  aria-hidden="true"></i> En ligne</span>
             </div>
             <div class="home-project-card__body">
               <span class="home-project-card__tag">Forum communautaire</span>
@@ -156,7 +168,9 @@
                 <span class="tag">Responsive</span>
               </div>
               <div class="home-project-card__actions">
-                <a class="btn btn--primary btn--sm" href="https://youth-connect-eight.vercel.app/" target="_blank" rel="noopener noreferrer">Voir le projet <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a class="btn btn--primary btn--sm" href="https://youth-connect-eight.vercel.app/" target="_blank"
+                  rel="noopener noreferrer">Voir le projet <i class="fa-solid fa-arrow-up-right-from-square"
+                    aria-hidden="true"></i></a>
                 <a class="home-project-card__details" href="html/portfolio.html">Détails</a>
               </div>
             </div>
@@ -164,13 +178,16 @@
 
           <article class="home-project-card">
             <div class="home-project-card__media">
-              <img src="images/logos/logo-angelo.jpg" alt="Logo du portfolio personnel Angedev.tech" loading="lazy" decoding="async" />
-              <span class="home-project-card__status"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> En ligne</span>
+              <img src="images/logos/logo-angelo.jpg" alt="Logo du portfolio personnel Angedev.tech" loading="lazy"
+                decoding="async" />
+              <span class="home-project-card__status"><i class="fa-solid fa-arrow-up-right-from-square"
+                  aria-hidden="true"></i> En ligne</span>
             </div>
             <div class="home-project-card__body">
               <span class="home-project-card__tag">Portfolio</span>
               <h3>Portfolio personnel</h3>
-              <p>Un site vitrine pensé pour présenter les compétences, les services et les réalisations avec un style premium.</p>
+              <p>Un site vitrine pensé pour présenter les compétences, les services et les réalisations avec un style
+                premium.</p>
               <div class="project-card__tags">
                 <span class="tag">HTML5</span>
                 <span class="tag">CSS3</span>
@@ -178,12 +195,25 @@
                 <span class="tag">Responsive</span>
               </div>
               <div class="home-project-card__actions">
-                <a class="btn btn--primary btn--sm" href="html/portfolio.html">Voir le projet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                <a class="btn btn--primary btn--sm" href="html/portfolio.html">Voir le projet <i
+                    class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 <a class="home-project-card__details" href="html/portfolio.html">Détails</a>
               </div>
             </div>
           </article>
 
+        </div>
+          </div>
+          <div class="showcase-3d__controls" data-showcase-controls hidden>
+            <button type="button" class="showcase-3d__arrow" data-showcase-previous aria-label="Projet précédent">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </button>
+            <div class="showcase-3d__pagination" data-showcase-pagination role="group" aria-label="Choisir un projet"></div>
+            <button type="button" class="showcase-3d__arrow" data-showcase-next aria-label="Projet suivant">
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <p class="showcase-3d__status" data-showcase-status aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -192,28 +222,62 @@
       <div class="container">
         <div class="home-section-heading">
           <div>
-            <span class="section__eyebrow">Formations vérifiables</span>
+            <span class="section__eyebrow">Parcours documenté</span>
             <h2 class="section__title" id="home-certificates-title">Certificats &amp; attestations</h2>
           </div>
-          <a href="html/certification.html" class="text-link">Voir tous les certificats <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a href="html/certification.html" class="text-link">Voir tous les certificats <i
+              class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
-        <div class="home-certificates__grid">
+        <div class="showcase-3d" data-showcase="certificates" data-asset-base="" role="region"
+          aria-roledescription="carrousel" aria-label="Présentation 3D de mes certificats">
+          <div class="showcase-3d__stage" data-showcase-stage>
+            <div class="home-certificates__grid">
           <article class="home-certificate">
-            <img src="images/certifications/freecodecamp.png" alt="Certificat freeCodeCamp en conception web responsive" width="640" height="480" loading="lazy" decoding="async" />
-            <div><span>freeCodeCamp</span><h3>Conception web responsive</h3><a href="html/certification.html">Consulter <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+            <img src="images/certifications/freecodecamp.png" alt="Certificat freeCodeCamp en conception web responsive"
+              width="640" height="480" loading="lazy" decoding="async" />
+            <div><span>freeCodeCamp</span>
+              <h3>Conception web responsive</h3><a href="html/certification.html">Consulter <i
+                  class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
           </article>
           <article class="home-certificate">
-            <img src="images/certifications/hacking-project.png" alt="Attestation de fin de parcours The Hacking Project" width="640" height="480" loading="lazy" decoding="async" />
-            <div><span>The Hacking Project</span><h3>Attestation de fin de parcours</h3><a href="html/certification.html">Consulter <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+            <img src="images/certifications/hacking-project.png"
+              alt="Attestation de fin de parcours The Hacking Project" width="640" height="480" loading="lazy"
+              decoding="async" />
+            <div><span>The Hacking Project</span>
+              <h3>Attestation de fin de parcours</h3><a href="html/certification.html">Consulter <i
+                  class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
           </article>
           <article class="home-certificate">
-            <img src="images/certifications/simplilearn-full-stack.png" alt="Certificat Simplilearn Full-Stack Development 101" width="640" height="480" loading="lazy" decoding="async" />
-            <div><span>Simplilearn SkillUp</span><h3>Full-Stack Development 101</h3><a href="html/certification.html">Consulter <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+            <img src="images/certifications/simplilearn-full-stack.png"
+              alt="Certificat Simplilearn Full-Stack Development 101" width="640" height="480" loading="lazy"
+              decoding="async" />
+            <div><span>Simplilearn SkillUp</span>
+              <h3>Full-Stack Development 101</h3><a href="html/certification.html">Consulter <i
+                  class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
           </article>
           <article class="home-certificate">
-            <img src="images/certifications/github-copilot-fundamentals.png" alt="Certificat GitHub Copilot Fundamentals" width="640" height="480" loading="lazy" decoding="async" />
-            <div><span>Simplilearn SkillUp</span><h3>GitHub Copilot Fundamentals</h3><a href="html/certification.html">Consulter <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+            <img src="images/certifications/github-copilot-fundamentals.png"
+              alt="Certificat GitHub Copilot Fundamentals" width="640" height="480" loading="lazy" decoding="async" />
+            <div><span>Simplilearn SkillUp</span>
+              <h3>GitHub Copilot Fundamentals</h3><a href="html/certification.html">Consulter <i
+                  class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
           </article>
+            </div>
+          </div>
+          <div class="showcase-3d__controls" data-showcase-controls hidden>
+            <button type="button" class="showcase-3d__arrow" data-showcase-previous aria-label="Certificat précédent">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </button>
+            <div class="showcase-3d__pagination" data-showcase-pagination role="group" aria-label="Choisir un certificat"></div>
+            <button type="button" class="showcase-3d__arrow" data-showcase-next aria-label="Certificat suivant">
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <p class="showcase-3d__status" data-showcase-status aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -225,12 +289,31 @@
             <span class="section__eyebrow">Ce que je peux réaliser</span>
             <h2 class="section__title" id="home-services-title">Des solutions web adaptées à votre activité.</h2>
           </div>
-          <a href="html/services.html" class="text-link">Découvrir mes services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a href="html/services.html" class="text-link">Découvrir mes services <i class="fa-solid fa-arrow-right"
+              aria-hidden="true"></i></a>
         </div>
         <div class="home-services__grid">
-          <article class="home-service-card"><span class="home-service-card__icon"><i class="fa-solid fa-window-maximize" aria-hidden="true"></i></span><h3>Sites vitrines</h3><p>Présentez votre activité avec un site clair, responsive et fidèle à votre identité.</p><a href="html/demander-projet.html">Parler de mon projet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></article>
-          <article class="home-service-card"><span class="home-service-card__icon"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span><h3>Landing pages</h3><p>Une page ciblée pour mettre en avant une offre, un service ou un événement.</p><a href="html/demander-projet.html">Parler de mon projet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></article>
-          <article class="home-service-card"><span class="home-service-card__icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span><h3>Intégration web</h3><p>Des interfaces intégrées en HTML, CSS et JavaScript, avec attention au rendu mobile.</p><a href="html/demander-projet.html">Parler de mon projet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></article>
+          <article class="home-service-card"><span class="home-service-card__icon"><i
+                class="fa-solid fa-window-maximize" aria-hidden="true"></i></span>
+            <h3>Sites vitrines</h3>
+            <p>Présentez votre activité avec un site clair, responsive et fidèle à votre identité.</p><a
+              href="html/demander-projet.html">Parler de mon projet <i class="fa-solid fa-arrow-right"
+                aria-hidden="true"></i></a>
+          </article>
+          <article class="home-service-card"><span class="home-service-card__icon"><i class="fa-solid fa-bullseye"
+                aria-hidden="true"></i></span>
+            <h3>Landing pages</h3>
+            <p>Une page ciblée pour mettre en avant une offre, un service ou un événement.</p><a
+              href="html/demander-projet.html">Parler de mon projet <i class="fa-solid fa-arrow-right"
+                aria-hidden="true"></i></a>
+          </article>
+          <article class="home-service-card"><span class="home-service-card__icon"><i class="fa-solid fa-code"
+                aria-hidden="true"></i></span>
+            <h3>Intégration web</h3>
+            <p>Des interfaces intégrées en HTML, CSS et JavaScript, avec attention au rendu mobile.</p><a
+              href="html/demander-projet.html">Parler de mon projet <i class="fa-solid fa-arrow-right"
+                aria-hidden="true"></i></a>
+          </article>
         </div>
       </div>
     </section>
@@ -238,8 +321,12 @@
     <section class="home-blog section" aria-labelledby="home-blog-title">
       <div class="container home-blog__inner">
         <span class="home-blog__icon"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></span>
-        <div><span class="section__eyebrow">Blog &amp; actualités</span><h2 id="home-blog-title">Des retours d’expérience bientôt.</h2><p>Je publierai ici des articles fondés sur mes projets et mes apprentissages réels.</p></div>
-        <a href="html/blog.html" class="btn btn--outline">Visiter le blog <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <div><span class="section__eyebrow">Blog &amp; actualités</span>
+          <h2 id="home-blog-title">Des retours d’expérience bientôt.</h2>
+          <p>Je publierai ici des articles fondés sur mes projets et mes apprentissages réels.</p>
+        </div>
+        <a href="html/blog.html" class="btn btn--outline">Visiter le blog <i class="fa-solid fa-arrow-right"
+            aria-hidden="true"></i></a>
       </div>
     </section>
 
@@ -252,7 +339,8 @@
           <p>Vous avez un projet, une idée ou un besoin web ? Parlons-en et voyons comment lui donner vie.</p>
         </div>
         <div class="home-collaboration__actions">
-          <a href="html/demander-projet.html" class="btn btn--primary">Présenter mon projet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a href="html/demander-projet.html" class="btn btn--primary">Présenter mon projet <i
+              class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           <a href="html/contact.html" class="home-collaboration__contact">Ou m’écrire directement</a>
         </div>
       </div>
@@ -263,10 +351,8 @@
   <footer class="footer">
     <div class="container footer__grid">
       <div class="footer__brand">
-        <a href="index.html" class="footer__logo" >
-          <img
-            src="images/logos/logo-angelo.jpg"
-            alt="Logo Angedev.tech" />
+        <a href="index.html" class="footer__logo">
+          <img src="images/logos/logo-angelo.jpg" alt="Logo Angedev.tech" />
         </a>
         <p>Développeur Web en Formation. Passionné, rigoureux et toujours en apprentissage.</p>
         <div class="footer__social">
@@ -277,27 +363,26 @@
           <a href="https://www.facebook.com/share/1BG1mN116X/" target="_blank" rel="noopener" aria-label="Facebook"><img
               src="images/icones/icons8-yGcWL8copNNQ.png" alt="Facebook"></a>
           <a href="https://www.instagram.com/goodfellagf?igsh=eDV4bDE3Z294Mmdv" target="_blank" rel="noopener"
-            aria-label="Instagram"><img src="images/icones/icons8-Xy10Jcu1L2Su.png"
-              alt="Instagram"></a>
+            aria-label="Instagram"><img src="images/icones/icons8-Xy10Jcu1L2Su.png" alt="Instagram"></a>
         </div>
       </div>
       <div class="footer__col">
         <h4>Navigation</h4>
         <ul>
-          <li><a href="index.html" >Accueil</a></li>
-          <li><a href="html/portfolio.html" >Projets</a></li>
-          <li><a href="html/contact.html" >Contact</a></li>
-          <li><a href="html/certification.html" >Certification</a></li>
-          <li><a href="html/parcours.html" >Parcours</a></li>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="html/portfolio.html">Projets</a></li>
+          <li><a href="html/contact.html">Contact</a></li>
+          <li><a href="html/certification.html">Certification</a></li>
+          <li><a href="html/parcours.html">Parcours</a></li>
           <li><a href="html/confidentialite.html">Confidentialité</a></li>
         </ul>
       </div>
       <div class="footer__col">
         <h4>Services</h4>
         <ul>
-          <li><a href="html/services.html" >Sites vitrines</a></li>
-          <li><a href="html/services.html" >Landing pages</a></li>
-          <li><a href="html/services.html" >Portfolio</a></li>
+          <li><a href="html/services.html">Sites vitrines</a></li>
+          <li><a href="html/services.html">Landing pages</a></li>
+          <li><a href="html/services.html">Portfolio</a></li>
         </ul>
       </div>
       <div class="footer__col">
@@ -315,6 +400,8 @@
 
   <script src="js/main.js"></script>
   <script src="js/accueil.js"></script>
+  <script src="js/showcases-3d.js"></script>
   <script src="assets/js/cursor.js"></script>
 </body>
+
 </html>

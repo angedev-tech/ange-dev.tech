@@ -2,7 +2,7 @@
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  if (!finePointer.matches || reducedMotion.matches) return;
+  if (reducedMotion.matches) return;
 
   const root = document.documentElement;
   const cursor = document.createElement('div');
@@ -29,6 +29,9 @@
   let currentY = -100;
   let animationFrame = 0;
   let clickAnimationFrame = 0;
+  let activeTouchPointer = null;
+  let hideTouchTimeout = 0;
+  let lastTouchRipple = 0;
 
   const setPosition = (element, x, y) => {
     element.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
@@ -69,27 +72,16 @@
     'input, textarea, select, [contenteditable]:not([contenteditable="false"])'
   );
 
-  window.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse') return;
-
-    targetX = event.clientX;
-    targetY = event.clientY;
-    cursor.classList.toggle('is-hidden', Boolean(isNativeControl(event.target)));
+  const revealAt = (x, y) => {
+    targetX = x;
+    targetY = y;
     cursor.classList.add('is-visible');
     if (!animationFrame) animationFrame = window.requestAnimationFrame(animate);
-  }, { passive: true });
+  };
 
-  window.addEventListener('pointerout', (event) => {
-    if (event.pointerType === 'mouse' && !event.relatedTarget) {
-      cursor.classList.remove('is-visible');
-    }
-  }, { passive: true });
-
-  document.addEventListener('click', (event) => {
-    if (event.detail === 0 || event.button !== 0 || !Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return;
-
-    core.style.setProperty('--cursor-x', `${currentX}px`);
-    core.style.setProperty('--cursor-y', `${currentY}px`);
+  const createRipple = (x, y) => {
+    core.style.setProperty('--cursor-x', `${x}px`);
+    core.style.setProperty('--cursor-y', `${y}px`);
     core.classList.remove('is-clicking');
     window.cancelAnimationFrame(clickAnimationFrame);
     clickAnimationFrame = window.requestAnimationFrame(() => {
@@ -100,11 +92,57 @@
       const ring = document.createElement('span');
       ring.className = 'cursor-hyper-ripple__ring';
       ring.setAttribute('aria-hidden', 'true');
-      ring.style.left = `${event.clientX}px`;
-      ring.style.top = `${event.clientY}px`;
+      ring.style.left = `${x}px`;
+      ring.style.top = `${y}px`;
       ring.style.animationDelay = `${index * 85}ms`;
       document.body.appendChild(ring);
       window.setTimeout(() => ring.remove(), 950);
     }
+  };
+
+  window.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'mouse') {
+      if (!finePointer.matches) return;
+      revealAt(event.clientX, event.clientY);
+      cursor.classList.toggle('is-hidden', Boolean(isNativeControl(event.target)));
+      return;
+    }
+
+    if (event.pointerId === activeTouchPointer) {
+      revealAt(event.clientX, event.clientY);
+    }
+  }, { passive: true });
+
+  window.addEventListener('pointerout', (event) => {
+    if (event.pointerType === 'mouse' && !event.relatedTarget) {
+      cursor.classList.remove('is-visible');
+    }
+  }, { passive: true });
+
+  window.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' || reducedMotion.matches) return;
+
+    activeTouchPointer = event.pointerId;
+    lastTouchRipple = Date.now();
+    window.clearTimeout(hideTouchTimeout);
+    cursor.classList.remove('is-hidden');
+    revealAt(event.clientX, event.clientY);
+    createRipple(event.clientX, event.clientY);
+  }, { passive: true });
+
+  const endTouchPointer = (event) => {
+    if (event.pointerId !== activeTouchPointer) return;
+    activeTouchPointer = null;
+    hideTouchTimeout = window.setTimeout(() => cursor.classList.remove('is-visible'), 700);
+  };
+
+  window.addEventListener('pointerup', endTouchPointer, { passive: true });
+  window.addEventListener('pointercancel', endTouchPointer, { passive: true });
+
+  document.addEventListener('click', (event) => {
+    if (event.detail === 0 || event.button !== 0 || !Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return;
+    if (event.pointerType && event.pointerType !== 'mouse') return;
+    if (Date.now() - lastTouchRipple < 1000) return;
+    createRipple(event.clientX, event.clientY);
   });
 })();

@@ -206,6 +206,25 @@ button {
   transform: none;
 }
 
+.scroll-reveal {
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity 0.55s var(--transition), translate 0.55s var(--transition);
+}
+
+.scroll-reveal.visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
 /* ----------------------------------------------------------
    3. BOUTONS
    ---------------------------------------------------------- */

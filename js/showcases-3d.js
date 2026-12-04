@@ -1,0 +1,299 @@
+const projects = [
+  {
+    title: "Youth_Connect",
+    issuer: "Projet web communautaire",
+    description: "Une plateforme collaborative pour jeunes francophones afin d’échanger, poser des questions et accéder à des ressources.",
+    image: "images/youthconnect-accueil.png",
+    imageAlt: "Capture de la page d’accueil de YouthConnect",
+    url: "https://youth-connect-eight.vercel.app/",
+    tags: ["HTML5", "CSS3", "JavaScript", "Responsive"]
+  },
+  {
+    title: "Portfolio personnel",
+    issuer: "Angedev.tech",
+    description: "Site vitrine présentant mes compétences, mes services et mes réalisations.",
+    image: "images/logos/logo-angelo.jpg",
+    imageAlt: "Logo du portfolio personnel Angedev.tech",
+    imageNote: "Identité visuelle du portfolio",
+    url: "https://ange-dev-tech.vercel.app/",
+    tags: ["HTML5", "CSS3", "JavaScript", "Responsive"]
+  }
+];
+
+const certificates = [
+  {
+    title: "Conception Web réactive héritée V8",
+    issuer: "freeCodeCamp",
+    date: "25 juin 2026",
+    description: "Certification de développeur obtenue après environ 300 heures de travail, selon le document.",
+    image: "images/certifications/freecodecamp.png",
+    imageAlt: "Certificat freeCodeCamp en conception web responsive",
+    verifyUrl: "https://freecodecamp.org/certification/angelo2006/responsive-web-design"
+  },
+  {
+    title: "Attestation de fin de parcours — 3 semaines d’intro",
+    issuer: "The Hacking Project",
+    date: "Formation du 2 au 20 mars 2026",
+    description: "Attestation confirmant la fin d’une formation intensive en programmation, travail d’équipe, algorithmique et développement frontend.",
+    image: "images/certifications/hacking-project.png",
+    imageAlt: "Attestation de fin de parcours The Hacking Project"
+  },
+  {
+    title: "Full-Stack Development 101",
+    issuer: "Simplilearn SkillUp",
+    date: "9 août 2026",
+    description: "Certificat de réussite du cours en ligne Full-Stack Development 101.",
+    image: "images/certifications/simplilearn-full-stack.png",
+    imageAlt: "Certificat Simplilearn SkillUp Full-Stack Development 101"
+  },
+  {
+    title: "GitHub Copilot Fundamentals",
+    issuer: "Simplilearn SkillUp",
+    date: "15 août 2026",
+    description: "Attestation de réussite au cours GitHub Copilot Fundamentals. Le document précise qu’il ne s’agit pas d’une certification officielle Microsoft.",
+    image: "images/certifications/github-copilot-fundamentals.png",
+    imageAlt: "Certificat Simplilearn SkillUp GitHub Copilot Fundamentals"
+  },
+  {
+    title: "Hacktoberfest Hack Day Lomé × Python Togo",
+    issuer: "Hacktoberfest",
+    date: "24 octobre 2026",
+    description: "Certificat attestant d’une participation en personne à l’événement Hacktoberfest Hack Day Lomé × Python Togo.",
+    image: "images/certifications/hacktoberfest-2026.png",
+    imageAlt: "Certificat de participation Hacktoberfest Hack Day Lomé"
+  },
+  {
+    title: "Dev3pack Global Hackathon",
+    issuer: "Built Solana Academy",
+    date: "Novembre 2026",
+    description: "Attestation de participation au Dev3pack Global Hackathon.",
+    image: "images/certifications/dev3pack-hackathon-certificate-8gpfttgy7juc.png",
+    imageAlt: "Attestation de participation au Dev3pack Global Hackathon"
+  }
+];
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function createElement(tagName, className, text) {
+  const element = document.createElement(tagName);
+  if (className) element.className = className;
+  if (text) element.textContent = text;
+  return element;
+}
+
+function createAction(label, className, href) {
+  const action = href ? createElement("a", "showcase-3d__action", label) : createElement("button", "showcase-3d__action", label);
+  if (href) {
+    action.href = href;
+    action.target = "_blank";
+    action.rel = "noopener noreferrer";
+  } else {
+    action.type = "button";
+    action.dataset.openCertificate = "";
+  }
+  if (className) action.classList.add(className);
+  return action;
+}
+
+function createCertificateDialog(assetBase) {
+  const dialog = createElement("dialog", "showcase-3d__dialog");
+  dialog.setAttribute("aria-label", "Aperçu du certificat");
+
+  const closeButton = createElement("button", "showcase-3d__dialog-close", "×");
+  closeButton.type = "button";
+  closeButton.setAttribute("aria-label", "Fermer le certificat");
+  const image = createElement("img", "showcase-3d__dialog-image");
+  const caption = createElement("div", "showcase-3d__dialog-caption");
+  const title = createElement("h2");
+  const meta = createElement("p");
+  const verifyLink = createElement("a", "showcase-3d__action", "Vérifier le certificat");
+  verifyLink.target = "_blank";
+  verifyLink.rel = "noopener noreferrer";
+  verifyLink.hidden = true;
+  caption.append(title, meta, verifyLink);
+  dialog.append(closeButton, image, caption);
+  document.body.append(dialog);
+
+  closeButton.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  return {
+    dialog,
+    image,
+    title,
+    meta,
+    verifyLink,
+    assetBase
+  };
+}
+
+function renderCard(item, type, assetBase, index, openCertificate) {
+  const card = createElement("article", "showcase-3d__card");
+  card.dataset.showcaseCard = "";
+  card.dataset.index = String(index);
+
+  const browserBar = createElement("div", "showcase-3d__browserbar");
+  browserBar.setAttribute("aria-hidden", "true");
+  for (let dotIndex = 0; dotIndex < 3; dotIndex += 1) {
+    browserBar.append(createElement("span", "showcase-3d__browser-dot"));
+  }
+  browserBar.append(createElement("span", "showcase-3d__browser-label", item.url || `${item.issuer} · ${item.title}`));
+
+  const screen = createElement("div", "showcase-3d__screen");
+  const image = createElement("img");
+  image.src = `${assetBase}${item.image}`;
+  image.alt = item.imageAlt;
+  image.loading = "lazy";
+  image.decoding = "async";
+  screen.append(image);
+
+  const content = createElement("div", "showcase-3d__content");
+  content.append(createElement("p", "showcase-3d__eyebrow", item.issuer));
+  content.append(createElement("h3", "showcase-3d__title", item.title));
+  content.append(createElement("p", "showcase-3d__description", item.description));
+  if (item.date || item.imageNote) {
+    content.append(createElement("p", "showcase-3d__meta", [item.date, item.imageNote].filter(Boolean).join(" · ")));
+  }
+
+  if (item.tags && item.tags.length) {
+    const tags = createElement("div", "showcase-3d__tags");
+    item.tags.forEach((tag) => tags.append(createElement("span", "showcase-3d__tag", tag)));
+    content.append(tags);
+  }
+
+  const actions = createElement("div", "showcase-3d__actions");
+  if (type === "projects") {
+    actions.append(createAction("Découvrir le projet", "", item.url));
+    if (item.githubUrl) actions.append(createAction("GitHub", "", item.githubUrl));
+  } else {
+    const viewButton = createAction("Voir le certificat", "");
+    viewButton.addEventListener("click", () => openCertificate(item));
+    actions.append(viewButton);
+    if (item.verifyUrl) actions.append(createAction("Vérifier", "", item.verifyUrl));
+  }
+  content.append(actions);
+  card.append(browserBar, screen, content);
+  return card;
+}
+
+function setupShowcase(root) {
+  const type = root.dataset.showcase;
+  const items = type === "projects" ? projects : type === "certificates" ? certificates : null;
+  const stage = root.querySelector("[data-showcase-stage]");
+  const controls = root.querySelector("[data-showcase-controls]");
+  const pagination = root.querySelector("[data-showcase-pagination]");
+  const status = root.querySelector("[data-showcase-status]");
+  if (!items || !stage || !controls || !pagination || !status || !items.length) return;
+
+  root.dataset.enhanced = "true";
+  const assetBase = root.dataset.assetBase || "";
+  let currentIndex = 0;
+  let pointerStart = null;
+  let hovered = false;
+  let focusWithin = false;
+  let modal = null;
+
+  function openCertificate(item) {
+    if (!modal) modal = createCertificateDialog(assetBase);
+    modal.image.src = `${modal.assetBase}${item.image}`;
+    modal.image.alt = item.imageAlt;
+    modal.title.textContent = item.title;
+    modal.meta.textContent = [item.issuer, item.date].filter(Boolean).join(" · ");
+    modal.verifyLink.hidden = !item.verifyUrl;
+    if (item.verifyUrl) modal.verifyLink.href = item.verifyUrl;
+    modal.dialog.showModal();
+  }
+
+  const cards = items.map((item, index) => renderCard(item, type, assetBase, index, openCertificate));
+  stage.replaceChildren(...cards);
+  controls.hidden = items.length < 2;
+
+  const dots = items.map((item, index) => {
+    const dot = createElement("button", "showcase-3d__dot");
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Afficher ${type === "projects" ? "le projet" : "le certificat"} ${index + 1} : ${item.title}`);
+    dot.addEventListener("click", () => update(index));
+    pagination.append(dot);
+    return dot;
+  });
+
+  function update(index) {
+    currentIndex = (index + items.length) % items.length;
+    cards.forEach((card, cardIndex) => {
+      let offset = (cardIndex - currentIndex + items.length) % items.length;
+      if (offset > items.length / 2) offset -= items.length;
+      const isActive = offset === 0;
+      const isSide = Math.abs(offset) === 1;
+      const distance = window.innerWidth <= 700
+        ? Math.round(root.clientWidth * 0.78)
+        : Math.min(420, Math.round(root.clientWidth * 0.4));
+
+      card.classList.toggle("is-active", isActive);
+      card.classList.toggle("is-side", isSide);
+      card.classList.toggle("is-away", !isActive && !isSide);
+      card.style.setProperty("--offset-x", `${offset * distance}px`);
+      card.style.setProperty("--rotate-y", `${offset * -18}deg`);
+      card.style.setProperty("--depth", `${-Math.abs(offset) * 115}px`);
+      card.style.setProperty("--card-layer", String(items.length - Math.abs(offset)));
+      card.setAttribute("aria-hidden", String(!isActive && !isSide));
+      card.inert = !isActive && !isSide;
+    });
+    dots.forEach((dot, dotIndex) => {
+      dot.setAttribute("aria-current", String(dotIndex === currentIndex));
+    });
+    status.textContent = `${currentIndex + 1} sur ${items.length} · ${items[currentIndex].title}`;
+  }
+
+  root.querySelector("[data-showcase-previous]").addEventListener("click", () => update(currentIndex - 1));
+  root.querySelector("[data-showcase-next]").addEventListener("click", () => update(currentIndex + 1));
+
+  root.addEventListener("mouseenter", () => { hovered = true; });
+  root.addEventListener("mouseleave", () => { hovered = false; });
+  root.addEventListener("focusin", () => { focusWithin = true; });
+  root.addEventListener("focusout", (event) => {
+    if (!root.contains(event.relatedTarget)) focusWithin = false;
+  });
+
+  stage.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "touch" || event.pointerType === "pen") {
+      pointerStart = { x: event.clientX, y: event.clientY };
+    }
+  });
+  stage.addEventListener("pointerup", (event) => {
+    if (!pointerStart) return;
+    const deltaX = event.clientX - pointerStart.x;
+    const deltaY = event.clientY - pointerStart.y;
+    if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      update(currentIndex + (deltaX < 0 ? 1 : -1));
+    }
+    pointerStart = null;
+  });
+  stage.addEventListener("pointercancel", () => { pointerStart = null; });
+
+  window.addEventListener("resize", () => update(currentIndex), { passive: true });
+
+  update(0);
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        root.classList.add("is-visible");
+        revealObserver.disconnect();
+      }
+    }, { threshold: 0.12 });
+    revealObserver.observe(root);
+  } else {
+    root.classList.add("is-visible");
+  }
+
+  if (items.length > 1) {
+    window.setInterval(() => {
+      if (!reducedMotion.matches && !hovered && !focusWithin && !document.hidden && !(modal && modal.dialog.open)) {
+        update(currentIndex + 1);
+      }
+    }, 5000);
+  }
+}
+
+document.querySelectorAll("[data-showcase]").forEach(setupShowcase);
