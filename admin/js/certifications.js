@@ -54,6 +54,7 @@
     const columns = [
       { key: 'title', label: 'Titre' },
       { key: 'issuing_organization', label: 'Organisme' },
+      { key: 'certificate_type', label: 'Type', render: (value) => value || '—' },
       { key: 'issue_date', label: 'Date', type: 'date' },
       { key: 'published', label: 'Publié', type: 'boolean' }
     ];
@@ -77,6 +78,8 @@
       fields: [
         { name: 'title', label: 'Titre', required: true, value: cert && cert.title, wide: true },
         { name: 'issuing_organization', label: 'Organisme émetteur', required: true, value: cert && cert.issuing_organization },
+        { name: 'certificate_type', label: 'Type de certification', value: cert && cert.certificate_type, placeholder: 'Ex. : diplôme, attestation, certification' },
+        { name: 'description', label: 'Description détaillée', type: 'textarea', rows: 5, value: cert && cert.description, wide: true },
         { name: 'issue_date', label: 'Date d’émission', type: 'date', value: cert && cert.issue_date },
         { name: 'credential_id', label: 'Identifiant du justificatif', value: cert && cert.credential_id },
         { name: 'credential_url', label: 'Lien du justificatif', type: 'url', value: cert && cert.credential_url, placeholder: 'https://…', wide: true },
@@ -107,6 +110,8 @@
       const payload = {
         title,
         issuing_organization: organization,
+        certificate_type: String(values.certificate_type || '').trim() || null,
+        description: String(values.description || '').trim() || null,
         issue_date: values.issue_date || null,
         credential_id: values.credential_id.trim() || null,
         credential_url: values.credential_url.trim() || null,

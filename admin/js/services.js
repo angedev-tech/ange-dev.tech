@@ -115,14 +115,24 @@
           window.showToast('Erreur de configuration : client Supabase non initialisé.', 'error');
           return;
         }
+
         try {
-          const { error } = await window.supabase.from('services').delete().eq('id', svc.id);
+          const { error } = await window.supabase
+            .from('services')
+            .delete()
+            .eq('id', svc.id);
+
           if (error) throw error;
+
           window.showToast('Service supprimé.', 'success');
           await loadServices();
         } catch (err) {
           console.error('[Services] Delete error:', err);
-          window.showToast('Suppression impossible : ' + (err.message || 'vérifiez les droits d’accès.'), 'error', 7000);
+          window.showToast(
+            'Suppression impossible : ' + (err.message || 'vérifiez les droits d’accès.'),
+            'error',
+            7000
+          );
         }
       }
     });

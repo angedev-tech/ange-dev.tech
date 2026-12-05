@@ -50,11 +50,30 @@
     return items.reduce((max, item) => Math.max(max, Number(item.display_order) || 0), -1) + 1;
   }
 
+  function normalizeMediaUrl(value, label) {
+    const candidate = String(value || '').trim();
+    if (!candidate) return null;
+
+    let parsed;
+    try {
+      parsed = new URL(candidate);
+    } catch (error) {
+      throw new Error('L’URL de ' + label + ' est invalide.');
+    }
+
+    if (!['https:', 'http:'].includes(parsed.protocol)) {
+      throw new Error('L’URL de ' + label + ' doit commencer par https:// ou http://.');
+    }
+
+    return parsed.href;
+  }
+
   function renderTable() {
     const columns = [
       { key: 'title', label: 'Titre' },
       { key: 'category', label: 'Catégorie' },
-      { key: 'image_url', label: 'Fichier', render: (value) => value ? 'Image définie' : 'Aucune image' },
+      { key: 'media_type', label: 'Type', render: (value) => value === 'video' ? 'Vidéo' : 'Image' },
+      { key: 'image_url', label: 'Miniature', render: (value) => value ? 'Disponible' : '—' },
       { key: 'published', label: 'Publié', type: 'boolean' }
     ];
     const rowActions = [
@@ -77,9 +96,42 @@
       fields: [
         { name: 'title', label: 'Titre', required: true, value: item && item.title },
         { name: 'category', label: 'Catégorie', value: item && item.category, placeholder: 'Ex. : identité visuelle' },
+        {
+          name: 'media_type',
+          label: 'Type de média',
+          type: 'select',
+          value: item ? (item.media_type || 'image') : 'image',
+          options: [
+            { value: 'image', label: 'Image' },
+            { value: 'video', label: 'Vidéo' }
+          ]
+        },
         { name: 'display_order', label: 'Ordre d’affichage', type: 'number', min: 0, step: 1, required: true, value: item ? item.display_order : nextDisplayOrder() },
-        { name: 'image_file', label: 'Fichier image', type: 'file', accept: 'image/jpeg,image/png,image/webp', help: 'JPEG, PNG ou WebP · 10 Mo maximum.', wide: true },
-        { name: 'image_url', label: 'Ou URL de l’image', type: 'url', value: item && item.image_url, placeholder: 'https://…', wide: true },
+        {
+          name: 'video_url',
+          label: 'URL de la vidéo',
+          type: 'url',
+          value: item && item.video_url,
+          placeholder: 'https://…',
+          help: 'Obligatoire pour un média de type vidéo.',
+          wide: true
+        },
+        {
+          name: 'image_file',
+          label: 'Image ou miniature',
+          type: 'file',
+          accept: 'image/jpeg,image/png,image/webp',
+          help: 'JPEG, PNG ou WebP · 10 Mo maximum. Facultatif pour une vidéo.',
+          wide: true
+        },
+        {
+          name: 'image_url',
+          label: 'URL de l’image ou miniature',
+          type: 'url',
+          value: item && item.image_url,
+          placeholder: 'https://…',
+          wide: true
+        },
         { name: 'published', label: 'Publier cette image', type: 'checkbox', value: item ? item.published : false }
       ],
       onSubmit: (values) => saveGalleryItem(values, item)
@@ -93,8 +145,22 @@
     if (!Number.isInteger(displayOrder) || displayOrder < 0) throw new Error('L’ordre d’affichage doit être un entier positif.');
     const userId = await window.getAdminUserId();
     let uploaded = null;
-    let imageUrl = values.image_url.trim() || (item && item.image_url) || null;
-    if (!values.image_file && !imageUrl) throw new Error('Ajoutez un fichier ou une URL d’image.');
+    const mediaType = values.media_type === 'video' ? 'video' : 'image';
+    let imageUrl = normalizeMediaUrl(
+      values.image_url || (item && item.image_url),
+      'image'
+    );
+    const videoUrl = mediaType === 'video'
+      ? normalizeMediaUrl(values.video_url, 'la vidéo')
+      : null;
+
+    if (mediaType === 'image' && !values.image_file && !imageUrl) {
+      throw new Error('Ajoutez un fichier ou une URL d’image.');
+    }
+
+    if (mediaType === 'video' && !videoUrl) {
+      throw new Error('Ajoutez une URL de vidéo.');
+    }
 
     try {
       if (values.image_file) {
@@ -103,6 +169,8 @@
       }
       const payload = {
         title,
+        media_type: mediaType,
+        video_url: videoUrl,
         category: values.category.trim() || null,
         image_url: imageUrl,
         published: values.published,

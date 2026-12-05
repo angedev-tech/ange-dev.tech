@@ -21,6 +21,38 @@
   function nextDisplayOrder() {
     return projects.reduce((max, project) => Math.max(max, Number(project.display_order) || 0), -1) + 1;
   }
+  function parseTechnologies(value) {
+    const entries = String(value || '')
+      .split(/[,;\n]/)
+      .map((technology) => technology.trim())
+      .filter(Boolean);
+
+    const seen = new Set();
+    return entries.filter((technology) => {
+      const key = technology.toLocaleLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+
+  function normalizeProjectUrl(value) {
+    const candidate = String(value || '').trim();
+    if (!candidate) return null;
+
+    let parsed;
+    try {
+      parsed = new URL(candidate);
+    } catch (error) {
+      throw new Error('Le lien doit être une URL valide commençant par https:// ou http://.');
+    }
+
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      throw new Error('Le lien doit utiliser http:// ou https://.');
+    }
+
+    return parsed.href;
+  }
 
   async function loadProjects() {
     if (!tableContainer) {
@@ -52,6 +84,8 @@
   function renderTable() {
     const columns = [
       { key: 'title', label: 'Titre' },
+      { key: 'category', label: 'Catégorie', render: (value) => value || '—' },
+      { key: 'technologies', label: 'Technologies', render: (value) => Array.isArray(value) ? value.join(', ') : '' },
       { key: 'published', label: 'Publié', type: 'boolean' },
       { key: 'featured', label: 'À la une', type: 'boolean' },
       { key: 'display_order', label: 'Ordre', render: (value, row) => row.display_order == null ? 0 : row.display_order }
@@ -72,6 +106,9 @@
     const fields = [
       { name: 'title', label: 'Titre', required: true, value: project && project.title, placeholder: 'Nom du projet', wide: true },
       { name: 'slug', label: 'Slug (URL)', value: project && project.slug, placeholder: 'Généré automatiquement si vide' },
+      { name: 'category', label: 'Catégorie', value: project && project.category, placeholder: 'Ex. : application, portfolio, site vitrine' },
+      { name: 'project_url', label: 'Lien du projet en ligne', type: 'url', value: project && project.project_url, placeholder: 'https://…', wide: true },
+      { name: 'technologies', label: 'Technologies utilisées', value: project && Array.isArray(project.technologies) ? project.technologies.join(', ') : '', placeholder: 'HTML5, CSS3, JavaScript', help: 'Séparez les technologies par des virgules.', wide: true },
       { name: 'display_order', label: 'Ordre d’affichage', type: 'number', min: 0, step: 1, required: true, value: project ? project.display_order : nextDisplayOrder() },
       { name: 'description', label: 'Description', type: 'textarea', rows: 5, value: project && project.description, wide: true },
       { name: 'image_file', label: 'Image du projet', type: 'file', accept: 'image/jpeg,image/png,image/webp', help: 'JPEG, PNG ou WebP · 5 Mo maximum.', wide: true },
@@ -98,6 +135,8 @@
     const userId = await window.getAdminUserId();
     let uploaded = null;
     let imageUrl = values.image_url.trim() || (project && project.image_url) || null;
+    const projectUrl = normalizeProjectUrl(values.project_url);
+    const technologies = parseTechnologies(values.technologies);
 
     try {
       if (values.image_file) {
@@ -108,6 +147,9 @@
       const payload = {
         title,
         slug,
+        category: String(values.category || '').trim() || null,
+        project_url: projectUrl,
+        technologies,
         description: values.description.trim() || null,
         image_url: imageUrl,
         published: values.published,
