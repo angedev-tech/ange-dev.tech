@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Tableau de bord — ANGEDEV.TECH ADMIN</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="admin-app admin-dashboard">
+    <!-- Header -->
+    <header class="admin-header">
+      <button class="sidebar-toggle sidebar-toggle--desktop" id="sidebarCollapse" type="button" aria-label="Réduire la navigation" aria-expanded="true" aria-controls="adminSidebar">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button class="sidebar-toggle sidebar-toggle--mobile" id="mobileMenuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="adminSidebar">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="admin-header__content">
+        <h1 class="admin-header__title">Tableau de bord</h1>
+        <p class="admin-header__subtitle">Bienvenue sur ANGEDEV.TECH ADMIN</p>
+      </div>
+      <div class="admin-header__actions">
+        <div class="admin-header__date" id="currentDate"></div>
+        <div class="admin-header__user">
+          <div class="admin-header__user-info">
+            <div class="admin-header__user-name" id="adminUserName">Administrateur</div>
+            <div class="admin-header__user-role">Connecté</div>
+          </div>
+          <div class="admin-header__avatar" id="adminAvatar">A</div>
+          <button class="btn btn--outline btn--sm" id="logoutBtn">Déconnexion</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Navigation administrateur">
+      <div class="admin-sidebar__brand">
+        <div class="brand-mark">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <div class="brand-info">
+          <div class="brand-name">ANGEDEV.TECH</div>
+          <div class="brand-sub">ADMIN</div>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Fermer la navigation">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <nav class="admin-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html" class="admin-nav__link admin-nav__link--active" data-page="dashboard" aria-current="page"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span class="admin-nav__label">Tableau de bord</span></a></li>
+          <li><a href="projects.html" class="admin-nav__link" data-page="projects"><i class="fa-solid fa-cube"></i><span class="admin-nav__label">Projets</span></a></li>
+          <li><a href="certifications.html" class="admin-nav__link" data-page="certifications"><i class="fa-solid fa-certificate"></i><span class="admin-nav__label">Certificats</span></a></li>
+          <li><a href="gallery.html" class="admin-nav__link" data-page="gallery"><i class="fa-solid fa-images"></i><span class="admin-nav__label">Galerie</span></a></li>
+          <li><a href="skills.html" class="admin-nav__link" data-page="skills"><i class="fa-solid fa-laptop-code"></i><span class="admin-nav__label">Compétences</span></a></li>
+          <li><a href="services.html" class="admin-nav__link" data-page="services"><i class="fa-solid fa-briefcase"></i><span class="admin-nav__label">Services</span></a></li>
+          <li><a href="experiences.html" class="admin-nav__link" data-page="experiences"><i class="fa-solid fa-timeline"></i><span class="admin-nav__label">Expériences</span></a></li>
+          <li><a href="articles.html" class="admin-nav__link" data-page="articles"><i class="fa-solid fa-pen"></i><span class="admin-nav__label">Articles</span></a></li>
+          <li><a href="messages.html" class="admin-nav__link" data-page="messages"><i class="fa-solid fa-envelope"></i><span class="admin-nav__label">Messages</span></a></li>
+          <li><a href="profile.html" class="admin-nav__link" data-page="profile"><i class="fa-solid fa-user"></i><span class="admin-nav__label">Profil</span></a></li>
+          <li><a href="settings.html" class="admin-nav__link" data-page="settings"><i class="fa-solid fa-gear"></i><span class="admin-nav__label">Paramètres</span></a></li>
+        </ul>
+      </nav>
+      <div class="admin-sidebar__footer">
+        <div class="admin-user-card">
+          <div class="admin-user__avatar" id="sidebarAvatar">A</div>
+          <div class="admin-user__info">
+            <div class="admin-user__name" id="sidebarUserName">Administrateur</div>
+            <div class="admin-user__role">Administrateur</div>
+          </div>
+        </div>
+        <a href="logout.html" class="admin-sidebar__logout">
+          <i class="fa-solid fa-sign-out-alt"></i><span>Déconnexion</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Backdrop mobile -->
+    <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Fermer le menu" aria-hidden="true" tabindex="-1"></button>
+
+    <!-- Main content -->
+    <main class="admin-main">
+      <div class="dashboard-content">
+      <!-- Welcome section -->
+      <section class="welcome-section">
+        <div class="welcome-content">
+          <h2>Bienvenue sur ANGEDEV.TECH ADMIN</h2>
+          <p>Gérez votre portfolio et vos contenus en toute simplicité. Les données ci-dessous proviennent directement de votre base Supabase.</p>
+        </div>
+      </section>
+
+      <!-- Stat cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-card--projects">
+          <div class="stat-card__icon">
+            <i class="fa-solid fa-cube"></i>
+          </div>
+          <div class="stat-card__info">
+            <div class="stat-card__label">Projets</div>
+            <div class="stat-card__value" id="statProjects">-</div>
+            <div class="stat-card__subtitle" id="statProjectsSub">Chargement…</div>
+          </div>
+        </div>
+        <div class="stat-card stat-card--certificates">
+          <div class="stat-card__icon">
+            <i class="fa-solid fa-certificate"></i>
+          </div>
+          <div class="stat-card__info">
+            <div class="stat-card__label">Certificats</div>
+            <div class="stat-card__value" id="statCertificates">-</div>
+            <div class="stat-card__subtitle" id="statCertificatesSub">Chargement…</div>
+          </div>
+        </div>
+        <div class="stat-card stat-card--gallery">
+          <div class="stat-card__icon">
+            <i class="fa-solid fa-images"></i>
+          </div>
+          <div class="stat-card__info">
+            <div class="stat-card__label">Photos galerie</div>
+            <div class="stat-card__value" id="statGallery">-</div>
+            <div class="stat-card__subtitle" id="statGallerySub">Chargement…</div>
+          </div>
+        </div>
+        <div class="stat-card stat-card--messages">
+          <div class="stat-card__icon">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <div class="stat-card__info">
+            <div class="stat-card__label">Messages non lus</div>
+            <div class="stat-card__value" id="statMessages">-</div>
+            <div class="stat-card__subtitle" id="statMessagesSub">Chargement…</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick actions -->
+      <section class="quick-actions">
+        <div class="section-header">
+          <h2 class="section-title">Actions rapides</h2>
+        </div>
+        <div class="actions-grid">
+          <a href="projects.html" class="action-card action-card--projects">
+            <div class="action-icon">
+              <i class="fa-solid fa-plus"></i>
+            </div>
+            <div class="action-info">
+              <div class="action-title">Nouveau projet</div>
+              <div class="action-desc">Ajouter un projet portfolio</div>
+            </div>
+          </a>
+          <a href="certifications.html" class="action-card action-card--certificates">
+            <div class="action-icon">
+              <i class="fa-solid fa-plus"></i>
+            </div>
+            <div class="action-info">
+              <div class="action-title">Nouveau certificat</div>
+              <div class="action-desc">Ajouter une certification</div>
+            </div>
+          </a>
+          <a href="gallery.html" class="action-card action-card--gallery">
+            <div class="action-icon">
+              <i class="fa-solid fa-plus"></i>
+            </div>
+            <div class="action-info">
+              <div class="action-title">Nouvelle photo</div>
+              <div class="action-desc">Ajouter une image galerie</div>
+            </div>
+          </a>
+          <a href="articles.html" class="action-card action-card--articles">
+            <div class="action-icon">
+              <i class="fa-solid fa-plus"></i>
+            </div>
+            <div class="action-info">
+              <div class="action-title">Nouvel article</div>
+              <div class="action-desc">Rédiger un article de blog</div>
+            </div>
+          </a>
+          <a href="messages.html" class="action-card action-card--messages">
+            <div class="action-icon">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div class="action-info">
+              <div class="action-title">Consulter messages</div>
+              <div class="action-desc">Lire la boîte de réception</div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Recent activity -->
+      <section class="recent-activity">
+        <div class="section-header">
+          <h2 class="section-title">Activité récente</h2>
+          <a href="projects.html" class="section-link">Explorer les contenus <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </div>
+        <div id="dashboardContent" class="activity-container" aria-live="polite" aria-busy="true">
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Chargement des activités récentes…</p>
+          </div>
+        </div>
+      </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/adminGuard.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

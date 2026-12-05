@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>D&eacute;connexion — Admin Angedev.tech</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+  <div class="admin-app">
+    <div class="admin-card" style="max-width: 400px; margin: 8vh auto; padding: 2rem; text-align: center;">
+      <div style="font-size: 3rem; color: var(--admin-success); margin-bottom: 1rem;">
+        <i class="fa-solid fa-check-circle"></i>
+      </div>
+      <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">D&eacute;connexion r&e9ussie</h2>
+      <p style="color: var(--admin-text-muted); font-size: 0.875rem;">Vous avez &eacute;t&eacute; d&eacute;connect&eacute; en toute s&e9curit&e9.</p>
+      <a href="login.html" class="btn btn--primary btn--full" style="margin-top: 1.5rem;">Se reconnecter</a>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (async () => {
+      if (!window.supabaseReady || !window.supabase || !window.supabase.auth) {
+        console.error('[Logout] Client Supabase non initialisé. Vérifiez admin/js/supabaseClient.js et admin/js/config.js.');
+        return;
+      }
+      try { await window.supabase.auth.signOut(); } catch (e) { console.error(e); }
+    })();
+  </script>
+</body>
+</html>

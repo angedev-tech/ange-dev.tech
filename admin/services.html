@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Services — Admin Angedev.tech</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+  <div class="admin-app">
+    <header class="admin-header">
+      <div class="admin-header__brand"><i class="fa-solid fa-layer-group"></i><span>Admin Angedev.tech</span></div>
+      <div class="admin-header__actions">
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Ouvrir le menu"><i class="fa-solid fa-bars"></i></button>
+        <div class="admin-header__user" id="adminUserInfo"><div class="admin-header__avatar" id="adminAvatar">A</div><span id="adminUserName">Administrateur</span></div>
+        <button type="button" id="logoutBtn" class="btn--logout">Déconnexion</button>
+      </div>
+    </header>
+    <aside class="admin-sidebar" id="adminSidebar">
+      <ul class="admin-nav">
+        <li class="admin-nav__item"><a href="index.html" class="admin-nav__link" data-page="dashboard"><i class="fa-solid fa-chart-pie"></i><span class="admin-nav__label">Tableau de bord</span></a></li>
+        <li class="admin-nav__item"><a href="projects.html" class="admin-nav__link" data-page="projects"><i class="fa-solid fa-cube"></i><span class="admin-nav__label">Projets</span></a></li>
+        <li class="admin-nav__item"><a href="certifications.html" class="admin-nav__link" data-page="certifications"><i class="fa-solid fa-certificate"></i><span class="admin-nav__label">Certifications</span></a></li>
+        <li class="admin-nav__item"><a href="gallery.html" class="admin-nav__link" data-page="gallery"><i class="fa-solid fa-images"></i><span class="admin-nav__label">Galerie</span></a></li>
+        <li class="admin-nav__item"><a href="profile.html" class="admin-nav__link" data-page="profile"><i class="fa-solid fa-user"></i><span class="admin-nav__label">Profil</span></a></li>
+        <li class="admin-nav__item"><a href="skills.html" class="admin-nav__link" data-page="skills"><i class="fa-solid fa-laptop-code"></i><span class="admin-nav__label">Compétences</span></a></li>
+        <li class="admin-nav__item"><a href="services.html" class="admin-nav__link admin-nav__link--active" data-page="services"><i class="fa-solid fa-briefcase"></i><span class="admin-nav__label">Services</span></a></li>
+        <li class="admin-nav__item"><a href="experiences.html" class="admin-nav__link" data-page="experiences"><i class="fa-solid fa-timeline"></i><span class="admin-nav__label">Parcours</span></a></li>
+        <li class="admin-nav__item"><a href="articles.html" class="admin-nav__link" data-page="articles"><i class="fa-solid fa-pen"></i><span class="admin-nav__label">Blog</span></a></li>
+        <li class="admin-nav__item"><a href="settings.html" class="admin-nav__link" data-page="settings"><i class="fa-solid fa-gear"></i><span class="admin-nav__label">Réglages</span></a></li>
+        <li class="admin-nav__item"><a href="messages.html" class="admin-nav__link" data-page="messages"><i class="fa-solid fa-envelope"></i><span class="admin-nav__label">Messages</span></a></li>
+      </ul>
+      <div class="admin-sidebar__footer"><div class="admin-sidebar__version">v1.0.0 · Sécurisé</div></div>
+    </aside>
+    <main class="admin-main">
+      <div class="admin-page-header">
+        <h1 class="admin-page-header__title">Gestion des services</h1>
+        <p class="admin-page-header__subtitle">Créez, modifiez et organisez vos services proposés.</p>
+      </div>
+      <div class="admin-card__header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <span class="admin-card__title">Liste des services</span>
+        <button type="button" class="btn btn--primary" id="btnAddService"><i class="fa-solid fa-plus"></i> Nouveau service</button>
+      </div>
+      <div id="servicesTableContainer"></div>
+    </main>
+  </div>
+  <script src="../js/main.js"></script>
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/adminGuard.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/services.js"></script>
+</body>
+</html>
