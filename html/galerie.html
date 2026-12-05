@@ -131,7 +131,21 @@
           <button type="button" class="gallery-filter" data-gallery-filter="portraits" aria-pressed="false">Portraits</button>
         </div>
 
-        <div class="gallery-grid" data-gallery-grid>
+        <div class="gallery-explorer">
+          <p class="gallery-explorer__hint"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> Glissez ou utilisez les flèches pour explorer</p>
+          <div class="gallery-explorer__controls" role="group" aria-label="Navigation de la galerie">
+            <span class="gallery-explorer__counter" data-gallery-counter aria-live="polite"></span>
+            <button type="button" class="gallery-explorer__arrow" data-gallery-scroll="previous" aria-label="Photos précédentes" aria-controls="galleryGrid" disabled>
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="gallery-explorer__arrow" data-gallery-scroll="next" aria-label="Photos suivantes" aria-controls="galleryGrid">
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <div class="gallery-explorer__progress" aria-hidden="true"><span data-gallery-progress></span></div>
+
+        <div class="gallery-grid" id="galleryGrid" data-gallery-grid role="region" aria-roledescription="carrousel" aria-label="Galerie photo défilante" tabindex="0">
           <article class="gallery-card gallery-card--featured" data-gallery-category="events">
             <button type="button" class="gallery-card__open" data-gallery-image="../images/galerie/DSC_0510.jpg"
               data-gallery-alt="Photo de groupe devant la bannière du Tdev Festival 2026" aria-label="Agrandir : groupe au Tdev Festival 2026">
@@ -333,6 +347,9 @@
   <footer class="footer"></footer>
   <script src="../js/main.js"></script>
   <script src="../js/galerie.js"></script>
+  <script src="../admin/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/public-content.js"></script>
   <script src="../js/showcases-3d.js"></script>
   <script src="../assets/js/cursor.js"></script>
 </body>

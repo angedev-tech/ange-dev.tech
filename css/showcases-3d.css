@@ -159,6 +159,22 @@
   object-position: center top;
 }
 
+.showcase-3d__document {
+  display: flex;
+  min-height: 15rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: #334155;
+  font-weight: 700;
+}
+
+.showcase-3d__document i {
+  color: #dc2626;
+  font-size: 3rem;
+}
+
 .showcase-3d[data-showcase="certificates"] .showcase-3d__screen {
   background: #e8eaf0;
 }
@@ -428,6 +444,10 @@
 
   .showcase-3d__screen,
   .showcase-3d__screen img {
+    min-height: 12rem;
+  }
+
+  .showcase-3d__document {
     min-height: 12rem;
   }
 

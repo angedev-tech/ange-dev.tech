@@ -1,18 +1,16 @@
 // Filtres de la galerie
-const projectFilters = document.querySelectorAll('[data-project-filter]');
-const projectCards = document.querySelectorAll('.project-card[data-project-category]');
+document.addEventListener('click', (event) => {
+  const filter = event.target.closest('[data-project-filter]');
+  if (!filter) return;
 
-projectFilters.forEach((filter) => {
-  filter.addEventListener('click', () => {
-    const category = filter.dataset.projectFilter;
-    projectFilters.forEach((button) => {
-      const isActive = button === filter;
-      button.classList.toggle('is-active', isActive);
-      button.setAttribute('aria-pressed', String(isActive));
-    });
-    projectCards.forEach((card) => {
-      card.hidden = category !== 'all' && card.dataset.projectCategory !== category;
-    });
+  const category = filter.dataset.projectFilter;
+  document.querySelectorAll('[data-project-filter]').forEach((button) => {
+    const isActive = button === filter;
+    button.classList.toggle('is-active', isActive);
+    button.setAttribute('aria-pressed', String(isActive));
+  });
+  document.querySelectorAll('.project-card[data-project-category]').forEach((card) => {
+    card.hidden = category !== 'all' && card.dataset.projectCategory !== category;
   });
 });
 

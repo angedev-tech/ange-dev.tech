@@ -1,4 +1,4 @@
-const projects = [
+let projects = [
   {
     title: "Youth_Connect",
     issuer: "Projet web communautaire",
@@ -20,7 +20,7 @@ const projects = [
   }
 ];
 
-const certificates = [
+let certificates = [
   {
     title: "Conception Web réactive héritée V8",
     issuer: "freeCodeCamp",
@@ -103,6 +103,7 @@ function createCertificateDialog(assetBase) {
   closeButton.type = "button";
   closeButton.setAttribute("aria-label", "Fermer le certificat");
   const image = createElement("img", "showcase-3d__dialog-image");
+  image.addEventListener("error", () => { image.hidden = true; });
   const caption = createElement("div", "showcase-3d__dialog-caption");
   const title = createElement("h2");
   const meta = createElement("p");
@@ -139,20 +140,29 @@ function renderCard(item, type, assetBase, index, openCertificate) {
   for (let dotIndex = 0; dotIndex < 3; dotIndex += 1) {
     browserBar.append(createElement("span", "showcase-3d__browser-dot"));
   }
-  browserBar.append(createElement("span", "showcase-3d__browser-label", item.url || `${item.issuer} · ${item.title}`));
+  browserBar.append(createElement("span", "showcase-3d__browser-label", item.url || [item.issuer, item.title].filter(Boolean).join(" · ")));
 
   const screen = createElement("div", "showcase-3d__screen");
-  const image = createElement("img");
-  image.src = `${assetBase}${item.image}`;
-  image.alt = item.imageAlt;
-  image.loading = "lazy";
-  image.decoding = "async";
-  screen.append(image);
+  if (item.image && isPdfAsset(item.image)) {
+    const documentLabel = createElement("div", "showcase-3d__document", "Document PDF");
+    const icon = createElement("i", "fa-regular fa-file-pdf");
+    icon.setAttribute("aria-hidden", "true");
+    documentLabel.prepend(icon);
+    screen.append(documentLabel);
+  } else if (item.image) {
+    const image = createElement("img");
+    image.src = resolveAssetUrl(assetBase, item.image);
+    image.alt = item.imageAlt || item.title;
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.addEventListener("error", () => { image.hidden = true; }, { once: true });
+    screen.append(image);
+  }
 
   const content = createElement("div", "showcase-3d__content");
-  content.append(createElement("p", "showcase-3d__eyebrow", item.issuer));
+  if (item.issuer) content.append(createElement("p", "showcase-3d__eyebrow", item.issuer));
   content.append(createElement("h3", "showcase-3d__title", item.title));
-  content.append(createElement("p", "showcase-3d__description", item.description));
+  if (item.description) content.append(createElement("p", "showcase-3d__description", item.description));
   if (item.date || item.imageNote) {
     content.append(createElement("p", "showcase-3d__meta", [item.date, item.imageNote].filter(Boolean).join(" · ")));
   }
@@ -165,17 +175,34 @@ function renderCard(item, type, assetBase, index, openCertificate) {
 
   const actions = createElement("div", "showcase-3d__actions");
   if (type === "projects") {
-    actions.append(createAction("Découvrir le projet", "", item.url));
+    if (item.url) actions.append(createAction("Découvrir le projet", "", item.url));
     if (item.githubUrl) actions.append(createAction("GitHub", "", item.githubUrl));
   } else {
-    const viewButton = createAction("Voir le certificat", "");
-    viewButton.addEventListener("click", () => openCertificate(item));
-    actions.append(viewButton);
+    if (item.image && isPdfAsset(item.image)) {
+      actions.append(createAction("Consulter le document", "", item.image));
+    } else if (item.image) {
+      const viewButton = createAction("Voir le certificat", "");
+      viewButton.addEventListener("click", () => openCertificate(item));
+      actions.append(viewButton);
+    }
     if (item.verifyUrl) actions.append(createAction("Vérifier", "", item.verifyUrl));
   }
-  content.append(actions);
+  if (actions.childElementCount) content.append(actions);
   card.append(browserBar, screen, content);
   return card;
+}
+
+function resolveAssetUrl(assetBase, value) {
+  if (/^https?:\/\//i.test(value)) return value;
+  return `${assetBase}${value}`;
+}
+
+function isPdfAsset(value) {
+  try {
+    return new URL(value, window.location.href).pathname.toLowerCase().endsWith(".pdf");
+  } catch (error) {
+    return false;
+  }
 }
 
 function setupShowcase(root) {
@@ -197,7 +224,8 @@ function setupShowcase(root) {
 
   function openCertificate(item) {
     if (!modal) modal = createCertificateDialog(assetBase);
-    modal.image.src = `${modal.assetBase}${item.image}`;
+    modal.image.hidden = false;
+    modal.image.src = resolveAssetUrl(modal.assetBase, item.image);
     modal.image.alt = item.imageAlt;
     modal.title.textContent = item.title;
     modal.meta.textContent = [item.issuer, item.date].filter(Boolean).join(" · ");
@@ -296,4 +324,51 @@ function setupShowcase(root) {
   }
 }
 
-document.querySelectorAll("[data-showcase]").forEach(setupShowcase);
+function formatPublicDate(value) {
+  if (!value) return "";
+  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!dateOnly) return String(value);
+  const date = new Date(Date.UTC(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3])));
+  return new Intl.DateTimeFormat("fr-FR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC"
+  }).format(date);
+}
+
+function setupAllShowcases(data) {
+  if (data && Array.isArray(data.projects) && data.projects.length) {
+    projects = data.projects.map((project) => ({
+      title: project.title || "Projet",
+      issuer: "Projet",
+      description: project.description || "",
+      image: project.image_url,
+      imageAlt: project.title || "Image du projet",
+      tags: []
+    }));
+  }
+  if (data && Array.isArray(data.certificates) && data.certificates.length) {
+    certificates = data.certificates.map((certificate) => ({
+      title: certificate.title || "Certification",
+      issuer: certificate.issuing_organization || "",
+      date: formatPublicDate(certificate.issue_date),
+      description: "",
+      image: certificate.image_url,
+      imageAlt: certificate.title || "Image de certification",
+      verifyUrl: certificate.credential_url
+    }));
+  }
+  document.querySelectorAll("[data-showcase]").forEach(setupShowcase);
+}
+
+if (window.publicContentReady && typeof window.publicContentReady.then === "function") {
+  window.publicContentReady
+    .then(setupAllShowcases)
+    .catch((error) => {
+      console.warn("[Public content] Carrousels conservés en mode statique.", error);
+      setupAllShowcases(null);
+    });
+} else {
+  setupAllShowcases(null);
+}
