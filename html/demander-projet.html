@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
   <meta name="description"
     content="Présentez votre projet web à Angelo Koffi à l’aide du formulaire de demande de projet." />
   <title>Demander un projet | Angedev.tech</title>
@@ -29,6 +30,13 @@
 </head>
 
 <body data-page="collaboration">
+  <div class="site-preloader" role="status" aria-live="polite" aria-label="Chargement du site">
+    <div class="site-preloader__content">
+      <img class="site-preloader__logo" src="../images/logos/logo-angelo.jpg" alt="" width="84" height="84" />
+      <span class="site-preloader__spinner" aria-hidden="true"></span>
+      <span class="site-preloader__label">Chargement…</span>
+    </div>
+  </div>
   <header class="header" id="header">
     <nav class="nav container">
       <a href="../index.html" class="nav__logo">
@@ -76,7 +84,7 @@
                 <label class="dp__opt"><input type="radio" name="type_solution" value="SaaS / Plateforme Web"><i class="dp__ico fa-solid fa-terminal"></i><span><b>SaaS / Plateforme Web</b><small>Application web sur mesure, architecture modulaire, API et espace membres</small></span></label>
                 <label class="dp__opt"><input type="radio" name="type_solution" value="Site Vitrine &amp; Identité"><i class="dp__ico fa-solid fa-display"></i><span><b>Site Vitrine &amp; Identité</b><small>Design sur mesure, performance extrême, SEO soigné et animations interactives</small></span></label>
                 <label class="dp__opt"><input type="radio" name="type_solution" value="Application Mobile"><i class="dp__ico fa-solid fa-mobile-screen-button"></i><span><b>Application Mobile</b><small>Application smartphone moderne, fluide et connectée à votre écosystème</small></span></label>
-                <label class="dp__opt"><input type="radio" name="type_solution" value="E-commerce &amp; Vente en ligne"><i class="dp__ico fa-solid fa-bag-shopping"></i><span><b>E-commerce &amp; Vente en ligne</b><small>Boutique en ligne avec passerelles mobiles (Wave, Orange Money) et cartes</small></span></label>
+                <label class="dp__opt"><input type="radio" name="type_solution" value="E-commerce &amp; Vente en ligne"><i class="dp__ico fa-solid fa-bag-shopping"></i><span><b>E-commerce &amp; Vente en ligne</b><small>Boutique en ligne avec passerelles mobiles (Mix by Yas, Moov Money) et cartes</small></span></label>
                 <label class="dp__opt"><input type="radio" name="type_solution" value="IA &amp; Automatisation"><i class="dp__ico fa-solid fa-robot"></i><span><b>IA &amp; Automatisation</b><small>Intégration d’agents IA, modèles LLM et automatisation de vos processus métier</small></span></label>
                 <label class="dp__opt"><input type="radio" name="type_solution" value="Design UI/UX &amp; Refonte"><i class="dp__ico fa-solid fa-palette"></i><span><b>Design UI/UX &amp; Refonte</b><small>Conception de maquettes interactives haute fidélité et refonte ergonomique</small></span></label>
               </div>
@@ -88,7 +96,7 @@
               <p class="dp__sub">Cochez tous les modules qui enrichiront l’expérience de vos utilisateurs :</p>
               <div class="dp__grid">
                 <label class="dp__chk"><span>Espace client / Authentification sécurisée</span><input type="checkbox" name="modules" value="Espace client / Authentification sécurisée"></label>
-                <label class="dp__chk"><span>Paiements mobiles &amp; carte (Wave, Orange Money, Visa)</span><input type="checkbox" name="modules" value="Paiements mobiles &amp; carte (Wave, Orange Money, Visa)"></label>
+                <label class="dp__chk"><span>Paiements mobiles &amp; carte (Mix by Yas, Moov Money, carte)</span><input type="checkbox" name="modules" value="Paiements mobiles &amp; carte (Mix by Yas, Moov Money, carte)"></label>
                 <label class="dp__chk"><span>Tableau de bord administrateur &amp; KPIs</span><input type="checkbox" name="modules" value="Tableau de bord administrateur &amp; KPIs"></label>
                 <label class="dp__chk"><span>Intégration Intelligence Artificielle / Chatbot</span><input type="checkbox" name="modules" value="Intégration Intelligence Artificielle / Chatbot"></label>
                 <label class="dp__chk"><span>Notifications automatiques WhatsApp &amp; SMS</span><input type="checkbox" name="modules" value="Notifications automatiques WhatsApp &amp; SMS"></label>
@@ -145,7 +153,7 @@
               </div>
               <label class="dp__f"><span>Budget indicatif (optionnel)</span><input type="text" name="budget" autocomplete="off" placeholder="Une fourchette ou « à définir »"></label>
               <label class="dp__f"><span>Description du besoin *</span><textarea name="description" rows="4" required placeholder="Présentez votre projet, la cible visée ou les fonctionnalités souhaitées..."></textarea></label>
-              <label class="dp__consent"><input type="checkbox" name="confidentialite_lue" value="oui" required><span>J’ai pris connaissance de la <a href="confidentialite.html" target="_blank" rel="noopener noreferrer">politique de confidentialité provisoire</a>.</span></label>
+              <label class="dp__consent"><input type="checkbox" name="confidentialite_lue" value="oui" required><span>J’ai pris connaissance de la <a href="confidentialite.html" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>.</span></label>
               <div class="dp__f"><span>Cahier des charges détaillé <em class="dp__mono">PDF · 15 Mo max</em></span>
                 <label class="dp__drop" id="dpDrop"><input type="file" name="cahier_des_charges" id="dpFile" accept="application/pdf,.pdf"><i class="fa-solid fa-file-arrow-up"></i>
                   <span><b id="dpFileName">Joindre le cahier des charges</b><small id="dpFileHint">Glissez-déposez votre PDF ici ou cliquez pour le sélectionner.</small></span></label></div>
@@ -163,7 +171,7 @@
           <!-- Message affiché après l'envoi -->
           <div class="dp__done" id="dpDone" hidden>
             <i class="fa-solid fa-check"></i>
-            <h2>Demande envoyée !</h2>
+            <h2>Demande reçue !</h2>
             <p id="dpDoneText"></p>
             <a class="dp__btn dp__btn--wa" id="dpWa" href="https://wa.me/22892603558" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Écrire sur WhatsApp</a>
             <button type="button" class="dp__again" id="dpAgain">Faire une nouvelle demande</button>
@@ -228,8 +236,12 @@
 
 
   <script src="../js/main.js"></script>
+  <script src="../admin/js/config.js"></script>
+  <script src="../js/message-inbox.js"></script>
   <script src="../js/demander-projet.js"></script>
   <script src="../assets/js/cursor.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/preloader.js"></script>
 </body>
 
 </html>

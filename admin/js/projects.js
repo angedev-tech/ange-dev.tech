@@ -9,6 +9,33 @@
   const tableContainer = document.getElementById('projectsTableContainer');
   const btnAdd = document.getElementById('btnAddProject');
   let projects = [];
+  const technologyGroups = [
+    {
+      category: 'Front-end',
+      items: [
+        'HTML', 'HTML5', 'CSS', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Next.js',
+        'Vue.js', 'Nuxt.js', 'Angular', 'Svelte', 'Bootstrap', 'Tailwind CSS', 'Sass', 'Vite'
+      ]
+    },
+    {
+      category: 'Back-end',
+      items: [
+        'Node.js', 'Express.js', 'PHP', 'Laravel', 'Python', 'Django', 'Java', 'Spring Boot',
+        'C#', '.NET', 'Go', 'Ruby on Rails', 'REST API', 'GraphQL'
+      ]
+    },
+    {
+      category: 'Base de données',
+      items: ['PostgreSQL', 'MySQL', 'SQLite', 'MongoDB', 'Firebase', 'Supabase', 'Redis']
+    },
+    {
+      category: 'Autres',
+      items: [
+        'Git', 'GitHub', 'Figma', 'VS Code', 'Docker', 'Vercel', 'Netlify', 'AWS', 'Linux',
+        'WordPress', 'Stripe', 'Mix by Yas', 'Moov Money', 'Carte'
+      ]
+    }
+  ];
 
   function supabaseReady() {
     if (!window.supabaseReady || !window.supabase) {
@@ -22,8 +49,7 @@
     return projects.reduce((max, project) => Math.max(max, Number(project.display_order) || 0), -1) + 1;
   }
   function parseTechnologies(value) {
-    const entries = String(value || '')
-      .split(/[,;\n]/)
+    const entries = (Array.isArray(value) ? value : String(value || '').split(/[,;\n]/))
       .map((technology) => technology.trim())
       .filter(Boolean);
 
@@ -106,9 +132,33 @@
     const fields = [
       { name: 'title', label: 'Titre', required: true, value: project && project.title, placeholder: 'Nom du projet', wide: true },
       { name: 'slug', label: 'Slug (URL)', value: project && project.slug, placeholder: 'Généré automatiquement si vide' },
-      { name: 'category', label: 'Catégorie', value: project && project.category, placeholder: 'Ex. : application, portfolio, site vitrine' },
+      {
+        name: 'category',
+        label: 'Catégorie',
+        value: project && project.category,
+        placeholder: 'Choisir ou saisir une catégorie',
+        help: 'Sélectionnez une suggestion ou saisissez une catégorie personnalisée.',
+        suggestions: [
+          'Site vitrine',
+          'Application web',
+          'E-commerce',
+          'Portfolio',
+          'Application mobile',
+          'API / Backend',
+          'Outil métier',
+          'Automatisation'
+        ]
+      },
       { name: 'project_url', label: 'Lien du projet en ligne', type: 'url', value: project && project.project_url, placeholder: 'https://…', wide: true },
-      { name: 'technologies', label: 'Technologies utilisées', value: project && Array.isArray(project.technologies) ? project.technologies.join(', ') : '', placeholder: 'HTML5, CSS3, JavaScript', help: 'Séparez les technologies par des virgules.', wide: true },
+      {
+        name: 'technologies',
+        label: 'Langages et outils utilisés',
+        type: 'technology-picker',
+        value: project && Array.isArray(project.technologies) ? project.technologies : [],
+        groups: technologyGroups,
+        help: 'Recherchez une option, filtrez par catégorie et sélectionnez plusieurs technologies. Les valeurs personnalisées restent possibles.',
+        wide: true
+      },
       { name: 'display_order', label: 'Ordre d’affichage', type: 'number', min: 0, step: 1, required: true, value: project ? project.display_order : nextDisplayOrder() },
       { name: 'description', label: 'Description', type: 'textarea', rows: 5, value: project && project.description, wide: true },
       { name: 'image_file', label: 'Image du projet', type: 'file', accept: 'image/jpeg,image/png,image/webp', help: 'JPEG, PNG ou WebP · 5 Mo maximum.', wide: true },

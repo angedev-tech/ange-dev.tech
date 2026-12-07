@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
   <meta name="description" content="Articles et retours d’expérience d’Angelo Koffi sur le développement web et ses projets." />
   <meta name="robots" content="noindex,follow" />
   <title>Blog | Angedev.tech</title>
@@ -16,6 +17,13 @@
   <link rel="stylesheet" href="../assets/css/cursor.css" />
 </head>
 <body data-page="blog">
+  <div class="site-preloader" role="status" aria-live="polite" aria-label="Chargement du site">
+    <div class="site-preloader__content">
+      <img class="site-preloader__logo" src="../images/logos/logo-angelo.jpg" alt="" width="84" height="84" />
+      <span class="site-preloader__spinner" aria-hidden="true"></span>
+      <span class="site-preloader__label">Chargement…</span>
+    </div>
+  </div>
   <header class="header" id="header">
     <nav class="nav container">
       <a href="../index.html" class="nav__logo"><img src="../images/logos/logo-angelo.jpg" alt="Logo Angedev.tech" /></a>
@@ -81,5 +89,7 @@
   </footer>
   <script src="../js/main.js"></script>
   <script src="../assets/js/cursor.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/preloader.js"></script>
 </body>
 </html>

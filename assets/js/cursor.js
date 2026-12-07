@@ -29,8 +29,6 @@
   let currentY = -100;
   let animationFrame = 0;
   let clickAnimationFrame = 0;
-  let activeTouchPointer = null;
-  let hideTouchTimeout = 0;
   let lastTouchRipple = 0;
 
   const setPosition = (element, x, y) => {
@@ -108,9 +106,6 @@
       return;
     }
 
-    if (event.pointerId === activeTouchPointer) {
-      revealAt(event.clientX, event.clientY);
-    }
   }, { passive: true });
 
   window.addEventListener('pointerout', (event) => {
@@ -122,22 +117,9 @@
   window.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'mouse' || reducedMotion.matches) return;
 
-    activeTouchPointer = event.pointerId;
     lastTouchRipple = Date.now();
-    window.clearTimeout(hideTouchTimeout);
-    cursor.classList.remove('is-hidden');
-    revealAt(event.clientX, event.clientY);
     createRipple(event.clientX, event.clientY);
   }, { passive: true });
-
-  const endTouchPointer = (event) => {
-    if (event.pointerId !== activeTouchPointer) return;
-    activeTouchPointer = null;
-    hideTouchTimeout = window.setTimeout(() => cursor.classList.remove('is-visible'), 700);
-  };
-
-  window.addEventListener('pointerup', endTouchPointer, { passive: true });
-  window.addEventListener('pointercancel', endTouchPointer, { passive: true });
 
   document.addEventListener('click', (event) => {
     if (event.detail === 0 || event.button !== 0 || !Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return;

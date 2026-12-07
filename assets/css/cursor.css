@@ -115,6 +115,13 @@
   }
 }
 
+@media (hover: none), (pointer: coarse) {
+  .cursor-hyper-ripple {
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+}
+
 @media screen {
   
 }

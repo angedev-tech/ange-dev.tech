@@ -19,6 +19,7 @@ let projects = [
     tags: ["HTML5", "CSS3", "JavaScript", "Responsive"]
   }
 ];
+const staticProjects = projects.slice();
 
 let certificates = [
   {
@@ -71,6 +72,7 @@ let certificates = [
     imageAlt: "Attestation de participation au Dev3pack Global Hackathon"
   }
 ];
+const staticCertificates = certificates.slice();
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -103,7 +105,6 @@ function createCertificateDialog(assetBase) {
   closeButton.type = "button";
   closeButton.setAttribute("aria-label", "Fermer le certificat");
   const image = createElement("img", "showcase-3d__dialog-image");
-  image.addEventListener("error", () => { image.hidden = true; });
   const caption = createElement("div", "showcase-3d__dialog-caption");
   const title = createElement("h2");
   const meta = createElement("p");
@@ -155,23 +156,37 @@ function renderCard(item, type, assetBase, index, openCertificate) {
     image.alt = item.imageAlt || item.title;
     image.loading = "lazy";
     image.decoding = "async";
-    image.addEventListener("error", () => { image.hidden = true; }, { once: true });
+    let fallbackTried = false;
+    image.addEventListener("error", () => {
+      if (item.imageFallback && !fallbackTried) {
+        fallbackTried = true;
+        image.src = resolveAssetUrl(assetBase, item.imageFallback);
+        return;
+      }
+      image.hidden = true;
+    });
     screen.append(image);
   }
 
   const content = createElement("div", "showcase-3d__content");
   if (item.issuer) content.append(createElement("p", "showcase-3d__eyebrow", item.issuer));
   content.append(createElement("h3", "showcase-3d__title", item.title));
-  if (item.description) content.append(createElement("p", "showcase-3d__description", item.description));
+  const details = createElement("details", "showcase-3d__details");
+  details.append(createElement("summary", "", type === "projects" ? "Voir les détails du projet" : "Voir les détails du certificat"));
+  const detailContent = createElement("div", "showcase-3d__details-content");
+  if (item.description) detailContent.append(createElement("p", "showcase-3d__description", item.description));
   if (item.date || item.imageNote) {
-    content.append(createElement("p", "showcase-3d__meta", [item.date, item.imageNote].filter(Boolean).join(" · ")));
+    detailContent.append(createElement("p", "showcase-3d__meta", [item.date, item.imageNote].filter(Boolean).join(" · ")));
   }
 
   if (item.tags && item.tags.length) {
     const tags = createElement("div", "showcase-3d__tags");
     item.tags.forEach((tag) => tags.append(createElement("span", "showcase-3d__tag", tag)));
-    content.append(tags);
+    detailContent.append(tags);
   }
+  if (detailContent.childElementCount) details.append(detailContent);
+  else details.hidden = true;
+  content.append(details);
 
   const actions = createElement("div", "showcase-3d__actions");
   if (type === "projects") {
@@ -195,6 +210,65 @@ function renderCard(item, type, assetBase, index, openCertificate) {
 function resolveAssetUrl(assetBase, value) {
   if (/^https?:\/\//i.test(value)) return value;
   return `${assetBase}${value}`;
+}
+
+function normalizeCertificateIdentity(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+}
+
+function findStaticCertificateFallback(certificate, index, rowCount) {
+  const title = normalizeCertificateIdentity(certificate.title);
+  const issuer = normalizeCertificateIdentity(certificate.issuing_organization);
+  let best = null;
+  let bestScore = 0;
+
+  staticCertificates.forEach((fallback) => {
+    const fallbackTitle = normalizeCertificateIdentity(fallback.title);
+    const fallbackIssuer = normalizeCertificateIdentity(fallback.issuer);
+    let score = 0;
+
+    if (title && title === fallbackTitle) score += 10;
+    if (title && fallbackTitle && Math.min(title.length, fallbackTitle.length) >= 8 &&
+        (title.includes(fallbackTitle) || fallbackTitle.includes(title))) score += 6;
+    if (issuer && issuer === fallbackIssuer) score += 5;
+    if (issuer && fallbackIssuer && Math.min(issuer.length, fallbackIssuer.length) >= 6 &&
+        (issuer.includes(fallbackIssuer) || fallbackIssuer.includes(issuer))) score += 3;
+
+    if (score > bestScore) {
+      best = fallback;
+      bestScore = score;
+    }
+  });
+
+  if (best) return best;
+  return rowCount === staticCertificates.length ? staticCertificates[index] || null : null;
+}
+
+function findStaticProjectFallback(project, index, rowCount) {
+  const title = normalizeCertificateIdentity(project.title || project.slug);
+  let best = null;
+  let bestScore = 0;
+
+  staticProjects.forEach((fallback) => {
+    const fallbackTitle = normalizeCertificateIdentity(fallback.title);
+    let score = 0;
+    if (title && title === fallbackTitle) score += 10;
+    if (title && fallbackTitle && Math.min(title.length, fallbackTitle.length) >= 8 &&
+        (title.includes(fallbackTitle) || fallbackTitle.includes(title))) score += 6;
+    if (title.includes("portfolio") && fallbackTitle.includes("portfolio")) score += 4;
+    if (title.includes("youthconnect") && fallbackTitle.includes("youthconnect")) score += 4;
+    if (score > bestScore) {
+      best = fallback;
+      bestScore = score;
+    }
+  });
+
+  if (best) return best;
+  return rowCount === staticProjects.length ? staticProjects[index] || null : null;
 }
 
 function isPdfAsset(value) {
@@ -225,6 +299,14 @@ function setupShowcase(root) {
   function openCertificate(item) {
     if (!modal) modal = createCertificateDialog(assetBase);
     modal.image.hidden = false;
+    const fallbackUrl = item.imageFallback ? resolveAssetUrl(assetBase, item.imageFallback) : null;
+    modal.image.onerror = () => {
+      if (fallbackUrl && modal.image.src !== fallbackUrl) {
+        modal.image.src = fallbackUrl;
+        return;
+      }
+      modal.image.hidden = true;
+    };
     modal.image.src = resolveAssetUrl(modal.assetBase, item.image);
     modal.image.alt = item.imageAlt;
     modal.title.textContent = item.title;
@@ -339,25 +421,39 @@ function formatPublicDate(value) {
 
 function setupAllShowcases(data) {
   if (data && Array.isArray(data.projects) && data.projects.length) {
-    projects = data.projects.map((project) => ({
-      title: project.title || "Projet",
-      issuer: "Projet",
-      description: project.description || "",
-      image: project.image_url,
-      imageAlt: project.title || "Image du projet",
-      tags: []
-    }));
+    projects = data.projects.map((project, index) => {
+      const fallback = findStaticProjectFallback(project, index, data.projects.length);
+      const remoteImage = project.image_url || "";
+      return {
+        title: project.title || "Projet",
+        issuer: "Projet",
+        description: project.description || "",
+        image: remoteImage || fallback?.image || "",
+        imageFallback: remoteImage && fallback?.image ? fallback.image : "",
+        imageAlt: project.title || fallback?.imageAlt || "Image du projet",
+        url: project.project_url || "",
+        tags: Array.isArray(project.technologies) ? project.technologies : []
+      };
+    });
   }
   if (data && Array.isArray(data.certificates) && data.certificates.length) {
-    certificates = data.certificates.map((certificate) => ({
-      title: certificate.title || "Certification",
-      issuer: certificate.issuing_organization || "",
-      date: formatPublicDate(certificate.issue_date),
-      description: "",
-      image: certificate.image_url,
-      imageAlt: certificate.title || "Image de certification",
-      verifyUrl: certificate.credential_url
-    }));
+    certificates = data.certificates.map((certificate, index) => {
+      const fallback = findStaticCertificateFallback(certificate, index, data.certificates.length);
+      const pdfUrl = certificate.image_url && isPdfAsset(certificate.image_url)
+        ? certificate.image_url
+        : null;
+      const remoteImage = pdfUrl ? null : certificate.image_url;
+      return {
+        title: certificate.title || "Certification",
+        issuer: certificate.issuing_organization || "",
+        date: formatPublicDate(certificate.issue_date),
+        description: "",
+        image: remoteImage || fallback?.image || pdfUrl,
+        imageFallback: remoteImage && fallback?.image ? fallback.image : "",
+        imageAlt: certificate.title || fallback?.imageAlt || "Image de certification",
+        verifyUrl: certificate.credential_url || pdfUrl
+      };
+    });
   }
   document.querySelectorAll("[data-showcase]").forEach(setupShowcase);
 }

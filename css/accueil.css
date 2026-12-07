@@ -807,7 +807,7 @@
 .marquee__track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 32s linear infinite;
+  animation: marquee-scroll 180s linear infinite;
 }
 
 .marquee:hover .marquee__track {
@@ -2541,5 +2541,25 @@ body.is-gallery-lightbox-open {
   .hero-gallery__control,
   .hero-gallery__lightbox-button {
     transition: none;
+  }
+}
+
+/* Keep homepage project previews compact while preserving the screenshot. */
+.home-project-card__media,
+.home-project-card--featured .home-project-card__media {
+  height: 190px;
+}
+
+@media (max-width: 768px) {
+  .home-project-card__media,
+  .home-project-card--featured .home-project-card__media {
+    height: 170px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-project-card__media,
+  .home-project-card--featured .home-project-card__media {
+    height: 150px;
   }
 }

@@ -176,7 +176,7 @@
       const description = document.createElement('p');
       if (messages.length === 0) {
         title.textContent = 'Aucun message reçu';
-        description.textContent = 'Les nouveaux messages envoyés via le formulaire de contact apparaîtront ici.';
+        description.textContent = 'Les messages de contact et les demandes de projet apparaîtront ici.';
       } else {
         title.textContent = 'Aucun résultat';
         description.textContent = 'Aucun message ne correspond à la recherche et au filtre sélectionnés.';

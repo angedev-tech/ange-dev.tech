@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
   <meta name="description" content="Certifications et formations d’Angelo Koffi en développement web, HTML, CSS et outils numériques." />
   <title>Certification | Angedev.tech</title>
   <link rel="canonical" href="https://ange-dev-tech.vercel.app/html/certification.html" />
@@ -22,6 +23,13 @@
   <link rel="stylesheet" href="../assets/css/cursor.css" />
 </head>
 <body data-page="certification">
+  <div class="site-preloader" role="status" aria-live="polite" aria-label="Chargement du site">
+    <div class="site-preloader__content">
+      <img class="site-preloader__logo" src="../images/logos/logo-angelo.jpg" alt="" width="84" height="84" />
+      <span class="site-preloader__spinner" aria-hidden="true"></span>
+      <span class="site-preloader__label">Chargement…</span>
+    </div>
+  </div>
   <!-- ========== HEADER — Bleu épinglé ========== -->
   <header class="header" id="header">
     <nav class="nav container">
@@ -59,7 +67,7 @@
       <div class="container">
         <div class="section__header">
           <span class="section__eyebrow">Certification</span>
-          <h2 class="section__title">Diplômes et attestations</h2>
+          <h1 class="section__title">Diplômes et attestations</h1>
           <p class="section__subtitle">Des réalisations et certifications qui renforcent ma crédibilité dans le
             développement web.</p>
         </div>
@@ -75,120 +83,107 @@
             <span class="certification-badge certification-badge--diplome">Diplôme</span>
             <div class="service-card__image-wrap">
               <div class="certification-card__trigger">
-                <img
-                  src="../images/certifications/freecodecamp.png"
-                  alt="Certification freeCodeCamp">
+                <img src="../images/certifications/freecodecamp.png" alt="Certification freeCodeCamp">
               </div>
             </div>
             <h3 class="service-card__title">Cert. Conc. Web Réactive Héritée V8</h3>
-            <p class="service-card__desc">Certification obtenue dans le cadre de mon apprentissage en développement web,
-              avec une approche orientée interface responsive et interfaces utilisateur.</p>
-            <div class="project-card__tags" style="margin-top:1rem;"><span class="tag">HTML5</span><span
-                class="tag">CSS3</span><span class="tag">Responsive</span></div>
             <details class="certification-details">
-              <summary>Voir la description</summary>
-              <p>Cette certification valide mes compétences en HTML, CSS et en conception d’interfaces responsive. Elle m’a permis de renforcer ma maîtrise des bonnes pratiques de structuration, d’accessibilité et d’expérience utilisateur sur desktop comme sur mobile.</p>
+              <summary>Voir les détails du certificat</summary>
+              <div class="certification-details__content">
+                <p class="service-card__desc">Certification obtenue dans le cadre de mon apprentissage en développement web, avec une approche orientée interface responsive et interfaces utilisateur.</p>
+                <div class="project-card__tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Responsive</span></div>
+                <p>Cette certification valide mes compétences en HTML, CSS et en conception d’interfaces responsive. Elle m’a permis de renforcer ma maîtrise des bonnes pratiques de structuration, d’accessibilité et d’expérience utilisateur sur desktop comme sur mobile.</p>
+              </div>
             </details>
-            
           </article>
 
           <article class="service-card certification-card" data-certificate-type="attestation">
             <span class="certification-badge certification-badge--attestation">Attestation</span>
             <div class="service-card__image-wrap">
               <div class="certification-card__trigger">
-                <img
-                  src="../images/certifications/hacking-project.png"
-                  alt="Certification The Hacking Project">
+                <img src="../images/certifications/hacking-project.png" alt="Certification The Hacking Project">
               </div>
             </div>
             <h3 class="service-card__title">Attestation de fin de parcours — The Hacking Project</h3>
-            <p class="service-card__desc">Formation intensive en programmation et apprentissage pratique du développement web.</p>
-            <div class="project-card__tags" style="margin-top:1rem;"><span class="tag">HTML5</span><span
-                class="tag">CSS3</span><span class="tag">Responsive</span><span class="tag">Git</span><span class="tag">GitHub</span></div>
             <details class="certification-details">
-              <summary>Voir la description</summary>
-              <p>Cette formation m’a permis de consolider mes bases en programmation, développement frontend, Git &amp; GitHub, algorithmique et travail en équipe. J’ai aussi découvert la méthode de travail collaborative, la méthodologie agile et l’apprentissage par projets dans un cadre pratique et concret.</p>
+              <summary>Voir les détails du certificat</summary>
+              <div class="certification-details__content">
+                <p class="service-card__desc">Formation intensive en programmation et apprentissage pratique du développement web.</p>
+                <div class="project-card__tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Responsive</span><span class="tag">Git</span><span class="tag">GitHub</span></div>
+                <p>Cette formation m’a permis de consolider mes bases en programmation, développement frontend, Git &amp; GitHub, algorithmique et travail en équipe. J’ai aussi découvert la méthode de travail collaborative, la méthodologie agile et l’apprentissage par projets dans un cadre pratique et concret.</p>
+              </div>
             </details>
-            
           </article>
 
           <article class="service-card certification-card" data-certificate-type="diplome">
             <span class="certification-badge certification-badge--diplome">Diplôme</span>
             <div class="service-card__image-wrap">
               <div class="certification-card__trigger">
-                <img
-                  src="../images/certifications/simplilearn-full-stack.png"
-                  alt="Certification Simplilearn">
+                <img src="../images/certifications/simplilearn-full-stack.png" alt="Certification Simplilearn">
               </div>
             </div>
             <h3 class="service-card__title">Full-Stack Development 101 — Simplilearn SkillUp</h3>
-            <p class="service-card__desc">Certification confirmant ma progression dans le développement Full Stack.</p>
-            <div class="project-card__tags" style="margin-top:1rem;"><span class="tag">HTML5</span><span
-                class="tag">CSS3</span><span class="tag">Responsive</span><span class="tag">Git</span><span class="tag">GitHub</span></div>
             <details class="certification-details">
-              <summary>Voir la description</summary>
-              <p>Cette formation m’a permis d’approfondir la compréhension de l’écosystème du développement web et des étapes de création d’une application moderne. J’ai renforcé mes notions de frontend, de backend, d’architecture applicative et d’outils de développement web.</p>
+              <summary>Voir les détails du certificat</summary>
+              <div class="certification-details__content">
+                <p class="service-card__desc">Certification confirmant ma progression dans le développement Full Stack.</p>
+                <div class="project-card__tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Responsive</span><span class="tag">Git</span><span class="tag">GitHub</span></div>
+                <p>Cette formation m’a permis d’approfondir la compréhension de l’écosystème du développement web et des étapes de création d’une application moderne. J’ai renforcé mes notions de frontend, de backend, d’architecture applicative et d’outils de développement web.</p>
+              </div>
             </details>
-            
           </article>
 
           <article class="service-card certification-card" data-certificate-type="attestation">
             <span class="certification-badge certification-badge--attestation">Attestation</span>
             <div class="service-card__image-wrap">
               <div class="certification-card__trigger">
-                <img
-                  src="../images/certifications/github-copilot-fundamentals.png"
-                  alt="Certification GitHub Copilot Fundamentals">
+                <img src="../images/certifications/github-copilot-fundamentals.png" alt="Certification GitHub Copilot Fundamentals">
               </div>
             </div>
             <h3 class="service-card__title">GitHub Copilot Fundamentals — Simplilearn SkillUp</h3>
-            <p class="service-card__desc">Formation sur l’utilisation de GitHub Copilot comme assistant de développement.</p>
-            <div class="project-card__tags" style="margin-top:1rem;"><span class="tag">HTML5</span><span
-                class="tag">CSS3</span><span class="tag">Responsive</span><span class="tag">Git</span><span class="tag">GitHub</span></div>
             <details class="certification-details">
-              <summary>Voir la description</summary>
-              <p>J’ai appris à utiliser GitHub Copilot pour accélérer la génération de code, compléter des tâches de développement et améliorer ma productivité. Cette formation m’a aussi aidé à intégrer l’IA dans mon flux de travail de manière plus intelligente et plus rapide.</p>
+              <summary>Voir les détails du certificat</summary>
+              <div class="certification-details__content">
+                <p class="service-card__desc">Formation sur l’utilisation de GitHub Copilot comme assistant de développement.</p>
+                <div class="project-card__tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Responsive</span><span class="tag">Git</span><span class="tag">GitHub</span></div>
+                <p>J’ai appris à utiliser GitHub Copilot pour accélérer la génération de code, compléter des tâches de développement et améliorer ma productivité. Cette formation m’a aussi aidé à intégrer l’IA dans mon flux de travail de manière plus intelligente et plus rapide.</p>
+              </div>
             </details>
-            
           </article>
 
           <article class="service-card certification-card" data-certificate-type="attestation">
             <span class="certification-badge certification-badge--attestation">Attestation</span>
             <div class="service-card__image-wrap">
               <div class="certification-card__trigger">
-                <img
-                  src="../images/certifications/hacktoberfest-2026.png"
-                  alt="Certificat de participation Hacktoberfest 2026">
+                <img src="../images/certifications/hacktoberfest-2026.png" alt="Certificat de participation Hacktoberfest 2026">
               </div>
             </div>
             <h3 class="service-card__title">Hacktoberfest Hack Day Lomé — 2026</h3>
-            <p class="service-card__desc">Certificat de participation à l’événement Hacktoberfest Hack Day Lomé x Python Togo.</p>
-            <div class="project-card__tags" style="margin-top:1rem;"><span class="tag">Hacktoberfest</span><span
-                class="tag">Open Source</span><span class="tag">Python</span></div>
             <details class="certification-details">
-              <summary>Voir la description</summary>
-              <p>Cette attestation certifie ma participation en personne au Hacktoberfest Hack Day Lomé x Python Togo, organisé le 24 octobre 2026. Elle témoigne de mon engagement dans la communauté open source, l’entraide technique et les projets collaboratifs.</p>
+              <summary>Voir les détails du certificat</summary>
+              <div class="certification-details__content">
+                <p class="service-card__desc">Certificat de participation à l’événement Hacktoberfest Hack Day Lomé x Python Togo.</p>
+                <div class="project-card__tags"><span class="tag">Hacktoberfest</span><span class="tag">Open Source</span><span class="tag">Python</span></div>
+                <p>Cette attestation certifie ma participation en personne au Hacktoberfest Hack Day Lomé x Python Togo, organisé le 24 octobre 2026. Elle témoigne de mon engagement dans la communauté open source, l’entraide technique et les projets collaboratifs.</p>
+              </div>
             </details>
-            
           </article>
 
           <article class="service-card certification-card" data-certificate-type="attestation">
             <span class="certification-badge certification-badge--attestation">Attestation</span>
             <div class="service-card__image-wrap">
               <div class="certification-card__trigger">
-                <img
-                  src="../images/certifications/dev3pack-hackathon-certificate-8gpfttgy7juc.png"
-                  alt="Attestation de participation au Dev3pack Global Hackathon">
+                <img src="../images/certifications/dev3pack-hackathon-certificate-8gpfttgy7juc.png" alt="Attestation de participation au Dev3pack Global Hackathon">
               </div>
             </div>
             <h3 class="service-card__title">Dev3pack Global Hackathon</h3>
-            <p class="service-card__desc">Attestation de participation au hackathon, novembre 2026.</p>
-            <div class="project-card__tags" style="margin-top:1rem;">
-              <span class="tag">Dev3pack</span><span class="tag">Built Solana Academy</span>
-            </div>
             <details class="certification-details">
-              <summary>Voir la description</summary>
-              <p>Cette attestation confirme la participation au Dev3pack Global Hackathon en novembre 2026. L’organisme indiqué sur le document est Built Solana Academy.</p>
+              <summary>Voir les détails du certificat</summary>
+              <div class="certification-details__content">
+                <p class="service-card__desc">Attestation de participation au hackathon, novembre 2026.</p>
+                <div class="project-card__tags"><span class="tag">Dev3pack</span><span class="tag">Built Solana Academy</span></div>
+                <p>Cette attestation confirme la participation au Dev3pack Global Hackathon en novembre 2026. L’organisme indiqué sur le document est Built Solana Academy.</p>
+              </div>
             </details>
           </article>
         </div>
@@ -256,5 +251,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/public-content.js"></script>
   <script src="../assets/js/cursor.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/preloader.js"></script>
 </body>
 </html>

@@ -95,7 +95,21 @@
       fallbackFocus: btnAdd,
       fields: [
         { name: 'title', label: 'Titre', required: true, value: item && item.title },
-        { name: 'category', label: 'Catégorie', value: item && item.category, placeholder: 'Ex. : identité visuelle' },
+        {
+          name: 'category',
+          label: 'Catégorie',
+          value: item && item.category,
+          placeholder: 'Choisir ou saisir une catégorie',
+          help: 'Sélectionnez une suggestion ou saisissez une catégorie personnalisée.',
+          suggestions: [
+            'Événements',
+            'Communauté',
+            'Portraits',
+            'Formations',
+            'Projets',
+            'Coulisses'
+          ]
+        },
         {
           name: 'media_type',
           label: 'Type de média',

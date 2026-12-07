@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
   <meta name="description" content="Compétences d’Angelo Koffi en intégration web, HTML, CSS, JavaScript, UI/UX et outils de développement." />
   <title>Compétences | Angedev.tech</title>
   <link rel="canonical" href="https://ange-dev-tech.vercel.app/html/competences.html" />
@@ -21,6 +22,13 @@
   <link rel="stylesheet" href="../assets/css/cursor.css" />
 </head>
 <body data-page="competences">
+  <div class="site-preloader" role="status" aria-live="polite" aria-label="Chargement du site">
+    <div class="site-preloader__content">
+      <img class="site-preloader__logo" src="../images/logos/logo-angelo.jpg" alt="" width="84" height="84" />
+      <span class="site-preloader__spinner" aria-hidden="true"></span>
+      <span class="site-preloader__label">Chargement…</span>
+    </div>
+  </div>
   <header class="header" id="header">
     <nav class="nav container">
       <a href="../index.html" class="nav__logo">
@@ -47,7 +55,7 @@
     <div class="container">
       <div class="section__header">
         <span class="section__eyebrow">Compétences</span>
-        <h2 class="section__title">Du design à l’interface, vers le fullstack</h2>
+        <h1 class="section__title">Du design à l’interface, vers le fullstack</h1>
         <p class="section__subtitle">
           Une base front-end solide, des maquettes conçues sur Figma, et une montée en compétences
           structurée vers le back-end.
@@ -89,16 +97,6 @@
           </ul>
         </article>
 
-        <!-- BACK-END (en cours) -->
-        <article class="stack__panel stack__panel--next">
-          <h3 class="stack__title"><i class="fa-solid fa-server" aria-hidden="true"></i> Back-end &amp; données <span class="badge">En cours</span></h3>
-          <ul class="stack__list">
-            <li class="tech tech--learning" data-level="0"><i class="fa-brands fa-node-js" aria-hidden="true"></i><span class="tech__name">Node.js &amp; Express</span><span class="tech__level" role="img" aria-label="À venir"></span></li>
-            <li class="tech tech--learning" data-level="0"><i class="fa-solid fa-database" aria-hidden="true"></i><span class="tech__name">SQL (MySQL / PostgreSQL)</span><span class="tech__level" role="img" aria-label="À venir"></span></li>
-            <li class="tech tech--learning" data-level="0"><i class="fa-solid fa-plug" aria-hidden="true"></i><span class="tech__name">API REST</span><span class="tech__level" role="img" aria-label="À venir"></span></li>
-            <li class="tech tech--learning" data-level="0"><i class="fa-solid fa-lock" aria-hidden="true"></i><span class="tech__name">Authentification &amp; sécurité</span><span class="tech__level" role="img" aria-label="À venir"></span></li>
-          </ul>
-        </article>
       </div>
 
       <div class="stack__footer">
@@ -112,7 +110,6 @@
         <ol class="roadmap" aria-label="Feuille de route">
           <li class="roadmap__step roadmap__step--done"><strong>Acquis</strong><span>HTML, CSS, Figma, Git</span></li>
           <li class="roadmap__step roadmap__step--now"><strong>En cours</strong><span>JavaScript, DOM, ES6+</span></li>
-          <li class="roadmap__step"><strong>Ensuite</strong><span>Node.js, SQL, API REST</span></li>
           <li class="roadmap__step"><strong>Objectif</strong><span>Applications fullstack complètes</span></li>
         </ol>
       </div>
@@ -170,5 +167,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../js/public-content.js"></script>
 <script src="../assets/js/cursor.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/preloader.js"></script>
 </body>
 </html>

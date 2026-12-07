@@ -134,6 +134,7 @@
     errorMessage.setAttribute('role', 'alert');
     errorMessage.hidden = true;
     body.appendChild(errorMessage);
+    const customValueReaders = new Map();
 
     fields.forEach((field) => {
       const group = document.createElement('div');
@@ -145,7 +146,145 @@
       label.textContent = field.label;
 
       let input;
-      if (field.type === 'textarea') {
+      if (field.type === 'technology-picker') {
+        const picker = document.createElement('div');
+        picker.className = 'technology-picker';
+        const controls = document.createElement('div');
+        controls.className = 'technology-picker__controls';
+        const search = document.createElement('input');
+        search.type = 'search';
+        search.id = fieldId;
+        search.className = 'form__input technology-picker__search';
+        search.placeholder = field.searchPlaceholder || 'Rechercher un langage ou outil';
+        search.setAttribute('aria-label', field.label);
+        const categorySelect = document.createElement('select');
+        categorySelect.className = 'form__select technology-picker__category';
+        categorySelect.setAttribute('aria-label', 'Filtrer par catégorie');
+        const allCategories = document.createElement('option');
+        allCategories.value = '';
+        allCategories.textContent = 'Toutes les catégories';
+        categorySelect.appendChild(allCategories);
+        const groups = Array.isArray(field.groups) ? field.groups : [];
+        groups.forEach((group) => {
+          const option = document.createElement('option');
+          option.value = group.category;
+          option.textContent = group.category;
+          categorySelect.appendChild(option);
+        });
+
+        const choices = document.createElement('select');
+        choices.className = 'form__select technology-picker__choices';
+        choices.setAttribute('aria-label', 'Technologies disponibles');
+        const selectedList = document.createElement('ul');
+        selectedList.className = 'technology-picker__selected';
+        selectedList.setAttribute('aria-label', 'Technologies sélectionnées');
+        const customAdd = document.createElement('button');
+        customAdd.type = 'button';
+        customAdd.className = 'btn btn--outline btn--sm technology-picker__custom';
+        const noResults = document.createElement('small');
+        noResults.className = 'form__hint technology-picker__empty';
+        noResults.textContent = 'Aucun résultat. Vous pouvez ajouter cette valeur personnalisée.';
+        noResults.hidden = true;
+
+        const selected = [];
+        const initialValues = Array.isArray(values[field.name])
+          ? values[field.name]
+          : (Array.isArray(field.value) ? field.value : []);
+        const normalize = (value) => String(value || '').trim().toLocaleLowerCase();
+
+        function addTechnology(value) {
+          const technology = String(value || '').trim();
+          const key = normalize(technology);
+          if (!key || selected.some((item) => normalize(item) === key)) return;
+          selected.push(technology);
+          renderSelected();
+          renderChoices();
+        }
+
+        function renderSelected() {
+          selectedList.replaceChildren();
+          selected.forEach((technology) => {
+            const item = document.createElement('li');
+            item.className = 'technology-picker__chip';
+            const text = document.createElement('span');
+            text.textContent = technology;
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'technology-picker__remove';
+            remove.textContent = '×';
+            remove.setAttribute('aria-label', 'Retirer ' + technology);
+            remove.addEventListener('click', () => {
+              const index = selected.indexOf(technology);
+              if (index >= 0) selected.splice(index, 1);
+              renderSelected();
+              renderChoices();
+            });
+            item.append(text, remove);
+            selectedList.appendChild(item);
+          });
+        }
+
+        function renderChoices() {
+          const query = normalize(search.value);
+          const activeCategory = categorySelect.value;
+          choices.replaceChildren();
+          const placeholder = document.createElement('option');
+          placeholder.value = '';
+          placeholder.textContent = 'Sélectionner une technologie ou un outil…';
+          choices.appendChild(placeholder);
+          let count = 0;
+          groups.forEach((group) => {
+            if (activeCategory && group.category !== activeCategory) return;
+            const options = (group.items || []).filter((name) => {
+              const key = normalize(name);
+              return key.includes(query) && !selected.some((item) => normalize(item) === key);
+            });
+            if (!options.length) return;
+            const optgroup = document.createElement('optgroup');
+            optgroup.label = group.category;
+            options.forEach((name) => {
+              const option = document.createElement('option');
+              option.value = name;
+              option.textContent = name;
+              optgroup.appendChild(option);
+              count += 1;
+            });
+            choices.appendChild(optgroup);
+          });
+          noResults.hidden = count > 0 || !query;
+          customAdd.hidden = !query || groups.some((group) =>
+            (group.items || []).some((name) => normalize(name) === query)
+          );
+          if (!customAdd.hidden) customAdd.textContent = 'Ajouter « ' + search.value.trim() + ' »';
+        }
+
+        initialValues.forEach(addTechnology);
+        choices.addEventListener('change', () => {
+          if (choices.value) addTechnology(choices.value);
+          choices.value = '';
+        });
+        search.addEventListener('input', renderChoices);
+        categorySelect.addEventListener('change', renderChoices);
+        customAdd.addEventListener('click', () => {
+          addTechnology(search.value);
+          search.value = '';
+          renderChoices();
+          search.focus();
+        });
+
+        controls.append(search, categorySelect);
+        picker.append(controls, choices, noResults, customAdd, selectedList);
+        group.append(label, picker);
+        if (field.help) {
+          const help = document.createElement('small');
+          help.className = 'form__hint';
+          help.textContent = field.help;
+          group.appendChild(help);
+        }
+        customValueReaders.set(field.name, () => selected.slice());
+        renderSelected();
+        renderChoices();
+      } else if (field.type === 'textarea') {
         input = document.createElement('textarea');
         input.className = 'form__textarea';
         input.rows = field.rows || 4;
@@ -193,6 +332,20 @@
         help.textContent = field.help;
         group.appendChild(help);
       }
+
+      if (field.suggestions && input.tagName === 'INPUT' && input.type === 'text') {
+        const suggestionsId = fieldId + '-suggestions';
+        const suggestions = document.createElement('datalist');
+        suggestions.id = suggestionsId;
+        field.suggestions.forEach((suggestion) => {
+          const option = document.createElement('option');
+          option.value = String(suggestion);
+          suggestions.appendChild(option);
+        });
+        input.setAttribute('list', suggestionsId);
+        group.appendChild(suggestions);
+      }
+
       body.appendChild(group);
     });
 
@@ -261,6 +414,10 @@
 
       const submittedValues = {};
       fields.forEach((field) => {
+        if (field.type === 'technology-picker') {
+          submittedValues[field.name] = customValueReaders.get(field.name)();
+          return;
+        }
         const input = form.elements.namedItem(field.name);
         if (field.type === 'checkbox') submittedValues[field.name] = input.checked;
         else if (field.type === 'file') submittedValues[field.name] = input.files[0] || null;

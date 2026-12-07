@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
   <meta name="description" content="Découvrez le parcours, la démarche et les objectifs d’Angelo Koffi, développeur web front-end en formation." />
   <title>À propos | Angedev.tech</title>
   <link rel="canonical" href="https://ange-dev-tech.vercel.app/html/a-propos.html" />
@@ -21,6 +22,13 @@
   <link rel="stylesheet" href="../assets/css/cursor.css" />
 </head>
 <body data-page="apropos">
+  <div class="site-preloader" role="status" aria-live="polite" aria-label="Chargement du site">
+    <div class="site-preloader__content">
+      <img class="site-preloader__logo" src="../images/logos/logo-angelo.jpg" alt="" width="84" height="84" />
+      <span class="site-preloader__spinner" aria-hidden="true"></span>
+      <span class="site-preloader__label">Chargement…</span>
+    </div>
+  </div>
   <!-- ========== HEADER — Bleu épinglé ========== -->
   <header class="header" id="header">
     <nav class="nav container">
@@ -69,7 +77,7 @@
         </div>
         <div class="about__content">
           <span class="section__eyebrow">À propos de moi</span>
-          <h2 class="section__title">Passionné par le web, <br>déterminé à évoluer</h2>
+          <h1 class="section__title">Passionné par le web, <br>déterminé à évoluer</h1>
           <p class="about__text">
             Je m'appelle Angélo Koffi EDEMNAWO, développeur web en formation, animé par une
             passion sincère pour la création d'interfaces digitales modernes. Depuis
@@ -151,5 +159,7 @@
   <script src="../js/main.js"></script>
   <script src="../js/a-propos.js"></script>
   <script src="../assets/js/cursor.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/preloader.js"></script>
 </body>
 </html>

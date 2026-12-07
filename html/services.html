@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
   <meta name="description" content="Services web proposés par Angelo Koffi : sites vitrines, landing pages, intégration HTML/CSS, responsive et maintenance." />
   <title>Services | Angedev.tech</title>
   <link rel="canonical" href="https://ange-dev-tech.vercel.app/html/services.html" />
@@ -21,6 +22,13 @@
   <link rel="stylesheet" href="../assets/css/cursor.css" />
 </head>
 <body data-page="services">
+  <div class="site-preloader" role="status" aria-live="polite" aria-label="Chargement du site">
+    <div class="site-preloader__content">
+      <img class="site-preloader__logo" src="../images/logos/logo-angelo.jpg" alt="" width="84" height="84" />
+      <span class="site-preloader__spinner" aria-hidden="true"></span>
+      <span class="site-preloader__label">Chargement…</span>
+    </div>
+  </div>
   <!-- ========== HEADER — Bleu épinglé ========== -->
   <header class="header" id="header">
     <nav class="nav container">
@@ -58,7 +66,7 @@
       <div class="container">
         <div class="section__header">
           <span class="section__eyebrow">Mes services</span>
-          <h2 class="section__title">Ce que je propose</h2>
+          <h1 class="section__title">Ce que je propose</h1>
           <p class="section__subtitle">Des solutions web simples, efficaces et adaptées à vos besoins.</p>
         </div>
         <div class="services__grid">
@@ -178,5 +186,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../js/public-content.js"></script>
 <script src="../assets/js/cursor.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/preloader.js"></script>
 </body>
 </html>

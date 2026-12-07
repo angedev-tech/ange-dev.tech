@@ -7,12 +7,13 @@
   const certificateGrid = document.querySelector('.certification-grid');
   const galleryGrid = document.querySelector('[data-gallery-grid]');
   const skillsStack = document.querySelector('.stack');
+  const technologyMarquee = document.querySelector('[data-tech-marquee]');
   const servicesGrid = document.querySelector('.services__grid');
   const needsProjects = Boolean(projectGrid || document.querySelector('[data-showcase="projects"]'));
   const needsCertificates = Boolean(certificateGrid || document.querySelector('[data-showcase="certificates"]'));
   const needsGallery = Boolean(galleryGrid);
   const needsServices = Boolean(servicesGrid);
-  const needsSkills = Boolean(skillsStack);
+  const needsSkills = Boolean(skillsStack || technologyMarquee);
 
   function unavailable(error) {
     console.warn('[Public content] Supabase indisponible; le contenu HTML existant est conservé.', error);
@@ -131,11 +132,17 @@
     }).format(date);
   }
 
-  function addImageErrorFallback(image, table) {
+  function addImageErrorFallback(image, table, fallbackSrc) {
+    let fallbackTried = false;
     image.addEventListener('error', () => {
+      if (fallbackSrc && !fallbackTried) {
+        fallbackTried = true;
+        image.src = fallbackSrc;
+        return;
+      }
       image.hidden = true;
       console.warn('[Public content] Image indisponible dans ' + table + '.');
-    }, { once: true });
+    });
   }
 
   function createPublicLink(label, url, className) {
@@ -167,6 +174,20 @@
     const additionalCards = [];
 
     rows.forEach((project) => {
+      const projectIdentity = normalizeProjectIdentity(project.title);
+      const matchingStaticCard = Array.from(unmatchedStaticCards).find(
+        (staticCard) => {
+          const staticIdentity = normalizeProjectIdentity(
+            staticCard.querySelector('.project-card__title')?.textContent
+          );
+          return staticIdentity === projectIdentity ||
+            (projectIdentity.includes('portfolio') && staticIdentity.includes('portfolio')) ||
+            (projectIdentity.includes('youthconnect') && staticIdentity.includes('youthconnect'));
+        }
+      );
+      const fallbackImage = matchingStaticCard?.querySelector('.project-card__img img') || null;
+      const fallbackSrc = fallbackImage?.getAttribute('src') || null;
+      const remoteImage = project.image_url || null;
       const card = document.createElement('article');
       card.className = 'project-card';
 
@@ -178,14 +199,23 @@
       media.className = 'project-card__img';
       media.style.setProperty('--proj-color', '#0f172a');
 
-      if (project.image_url) {
+      if (remoteImage || fallbackSrc) {
         const image = document.createElement('img');
-        image.src = project.image_url;
-        image.alt = project.title || 'Image du projet';
+        image.src = remoteImage || fallbackSrc;
+        image.alt = fallbackImage?.alt || project.title || 'Image du projet';
         image.loading = 'lazy';
         image.decoding = 'async';
-        addImageErrorFallback(image, 'projects');
+        addImageErrorFallback(image, 'projects', remoteImage && fallbackSrc !== remoteImage ? fallbackSrc : null);
         media.appendChild(image);
+      } else {
+        const placeholder = document.createElement('div');
+        placeholder.className = 'project-card__placeholder';
+        placeholder.setAttribute('aria-label', 'Aperçu du projet indisponible');
+        const placeholderIcon = document.createElement('i');
+        placeholderIcon.className = 'fa-regular fa-image';
+        placeholderIcon.setAttribute('aria-hidden', 'true');
+        placeholder.append(placeholderIcon, document.createTextNode(' Aperçu bientôt disponible'));
+        media.appendChild(placeholder);
       }
 
       if (project.project_url) {
@@ -215,14 +245,15 @@
         )
       );
 
+      const details = document.createElement('details');
+      details.className = 'project-details';
+      const summary = createTextElement('summary', '', 'Voir les détails du projet');
+      details.appendChild(summary);
+      const detailsContent = document.createElement('div');
+      detailsContent.className = 'project-details__content';
+
       if (project.description) {
-        body.appendChild(
-          createTextElement(
-            'p',
-            'project-card__desc',
-            project.description
-          )
-        );
+        detailsContent.appendChild(createTextElement('p', 'project-card__desc', project.description));
       }
 
       const technologies = Array.isArray(project.technologies)
@@ -242,7 +273,7 @@
           );
         });
 
-        body.appendChild(tags);
+        detailsContent.appendChild(tags);
       }
 
       const actions = document.createElement('div');
@@ -283,25 +314,14 @@
       }
 
       if (actions.children.length) {
-        body.appendChild(actions);
+        detailsContent.appendChild(actions);
       }
 
+      if (detailsContent.childElementCount) details.appendChild(detailsContent);
+      else details.hidden = true;
+      body.appendChild(details);
+
       card.append(media, body);
-
-      const projectIdentity = normalizeProjectIdentity(project.title);
-
-      const matchingStaticCard = Array.from(unmatchedStaticCards).find(
-        (staticCard) => {
-          const staticTitle = staticCard.querySelector(
-            '.project-card__title'
-          );
-
-          return (
-            normalizeProjectIdentity(staticTitle?.textContent) ===
-            projectIdentity
-          );
-        }
-      );
 
       if (matchingStaticCard) {
         replacements.set(matchingStaticCard, card);
@@ -331,12 +351,52 @@
   function renderCertificates(rows) {
     if (!certificateGrid || !rows.length) return;
 
+    const staticCards = Array.from(certificateGrid.querySelectorAll('.certification-card'));
+
+    function findStaticFallback(certificate, rowIndex) {
+      const title = normalizeProjectIdentity(certificate.title);
+      const issuer = normalizeProjectIdentity(certificate.issuing_organization);
+      let best = null;
+      let bestScore = 0;
+
+      staticCards.forEach((staticCard) => {
+        const image = staticCard.querySelector('.service-card__image-wrap img');
+        if (!image) return;
+
+        const staticTitle = normalizeProjectIdentity(
+          staticCard.querySelector('.service-card__title')?.textContent
+        );
+        const alt = normalizeProjectIdentity(image.alt);
+        const fileName = (image.getAttribute('src') || '').split('/').pop() || '';
+        const fileStem = normalizeProjectIdentity(fileName.replace(/\.[^.]+$/, ''));
+        let score = 0;
+
+        if (title && (title === staticTitle || title === alt)) score += 10;
+        if (title && staticTitle && Math.min(title.length, staticTitle.length) >= 8 &&
+            (title.includes(staticTitle) || staticTitle.includes(title))) score += 6;
+        if (title && fileStem && Math.min(title.length, fileStem.length) >= 8 &&
+            (title.includes(fileStem) || fileStem.includes(title))) score += 4;
+        if (issuer && fileStem && Math.min(issuer.length, fileStem.length) >= 6 &&
+            (issuer.includes(fileStem) || fileStem.includes(issuer))) score += 3;
+
+        if (score > bestScore) {
+          best = image;
+          bestScore = score;
+        }
+      });
+
+      if (best) return best;
+      return rows.length === staticCards.length
+        ? staticCards[rowIndex]?.querySelector('.service-card__image-wrap img') || null
+        : null;
+    }
+
     const typeLabels = {
       diplome: 'Diplôme',
       attestation: 'Attestation'
     };
 
-    const cards = rows.map((certificate) => {
+    const cards = rows.map((certificate, rowIndex) => {
       const card = document.createElement('article');
       card.className = 'service-card certification-card';
 
@@ -362,40 +422,28 @@
 
       card.appendChild(badge);
 
-      if (certificate.image_url) {
+      const fallbackImage = findStaticFallback(certificate, rowIndex);
+      const fallbackSrc = fallbackImage ? fallbackImage.getAttribute('src') : null;
+      const remoteImage = certificate.image_url && !isPdfUrl(certificate.image_url)
+        ? certificate.image_url
+        : null;
+      const imageSrc = remoteImage || fallbackSrc;
+
+      if (imageSrc) {
         const imageWrap = document.createElement('div');
         imageWrap.className = 'service-card__image-wrap';
+        const trigger = document.createElement('div');
+        trigger.className = 'certification-card__trigger';
 
-        if (isPdfUrl(certificate.image_url)) {
-          const documentLink = createPublicLink(
-            'Consulter le document PDF',
-            certificate.image_url,
-            'certification-card__trigger certification-document-link'
-          );
+        const image = document.createElement('img');
+        image.src = imageSrc;
+        image.alt = certificate.title || fallbackImage?.alt || 'Image de certification';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        addImageErrorFallback(image, 'certificates', remoteImage && fallbackSrc !== remoteImage ? fallbackSrc : null);
 
-          if (documentLink) {
-            const icon = document.createElement('i');
-            icon.className = 'fa-regular fa-file-pdf';
-            icon.setAttribute('aria-hidden', 'true');
-            documentLink.prepend(icon);
-            imageWrap.appendChild(documentLink);
-          }
-        } else {
-          const trigger = document.createElement('div');
-          trigger.className = 'certification-card__trigger';
-
-          const image = document.createElement('img');
-          image.src = certificate.image_url;
-          image.alt = certificate.title || 'Image de certification';
-          image.loading = 'lazy';
-          image.decoding = 'async';
-
-          addImageErrorFallback(image, 'certificates');
-
-          trigger.appendChild(image);
-          imageWrap.appendChild(trigger);
-        }
-
+        trigger.appendChild(image);
+        imageWrap.appendChild(trigger);
         card.appendChild(imageWrap);
       }
 
@@ -412,44 +460,42 @@
         formatDate(certificate.issue_date)
       ].filter(Boolean).join(' · ');
 
-      if (metadata) {
-        card.appendChild(
-          createTextElement('p', 'service-card__desc', metadata)
-        );
-      }
-
+      const details = document.createElement('details');
+      details.className = 'certification-details';
+      details.appendChild(createTextElement('summary', '', 'Voir les détails du certificat'));
+      const detailsContent = document.createElement('div');
+      detailsContent.className = 'certification-details__content';
+      if (metadata) detailsContent.appendChild(createTextElement('p', 'service-card__desc', metadata));
       if (certificate.description) {
-        card.appendChild(
-          createTextElement(
-            'p',
-            'service-card__desc',
-            certificate.description
-          )
-        );
+        detailsContent.appendChild(createTextElement('p', 'service-card__desc', certificate.description));
       }
-
       if (certificate.credential_id) {
-        card.appendChild(
-          createTextElement(
-            'p',
-            'service-card__desc',
-            'Identifiant : ' + certificate.credential_id
-          )
-        );
+        detailsContent.appendChild(createTextElement('p', 'service-card__desc', 'Identifiant : ' + certificate.credential_id));
       }
 
+      const pdfUrl = isPdfUrl(certificate.image_url) ? certificate.image_url : null;
+      const documentLink = createPublicLink(
+        'Consulter le document PDF',
+        pdfUrl,
+        'btn btn--outline btn--sm'
+      );
       const verificationLink = createPublicLink(
         'Vérifier le justificatif',
         certificate.credential_url,
         'btn btn--outline btn--sm'
       );
 
-      if (verificationLink) {
+      if (documentLink || verificationLink) {
         const actions = document.createElement('div');
         actions.className = 'project-card__actions';
-        actions.appendChild(verificationLink);
-        card.appendChild(actions);
+        if (documentLink) actions.appendChild(documentLink);
+        if (verificationLink) actions.appendChild(verificationLink);
+        detailsContent.appendChild(actions);
       }
+
+      if (detailsContent.childElementCount) details.appendChild(detailsContent);
+      else details.hidden = true;
+      card.appendChild(details);
       return card;
     });
 
@@ -482,13 +528,20 @@
       .replace(/[^a-z0-9]/g, '');
   }
 
-  function createGalleryCard(item) {
+  function createGalleryCard(item, fallbackCard) {
     const category = typeof item.category === 'string' && item.category.trim()
       ? item.category.trim()
       : 'uncategorized';
 
     const title = item.title || 'Photo';
-    const mediaType = item.media_type === 'video' ? 'video' : 'image';
+    const fallbackVideo = fallbackCard?.querySelector('video');
+    const fallbackVideoSource = fallbackVideo?.querySelector('source')?.getAttribute('src') || '';
+    const fallbackButton = fallbackCard?.querySelector('.gallery-card__open');
+    const fallbackImage = fallbackButton?.dataset.galleryImage ||
+      fallbackButton?.querySelector('img')?.getAttribute('src') || '';
+    const hasVideo = item.media_type === 'video' ||
+      (!item.image_url && Boolean(item.video_url || fallbackVideoSource));
+    const mediaType = hasVideo ? 'video' : 'image';
 
     const card = document.createElement('article');
     card.className = 'gallery-card';
@@ -496,12 +549,14 @@
     if (mediaType === 'video') {
       card.classList.add('gallery-card--video');
 
-      if (item.video_url) {
+      const videoUrl = item.video_url || fallbackVideoSource;
+
+      if (videoUrl) {
         let extension = '';
 
         try {
           extension = new URL(
-            item.video_url,
+            videoUrl,
             window.location.href
           ).pathname.split('.').pop().toLowerCase();
         } catch (error) {
@@ -511,16 +566,19 @@
         if (['mp4', 'webm', 'ogg'].includes(extension)) {
           const video = document.createElement('video');
           video.controls = true;
-          video.preload = 'metadata';
+          video.preload = 'none';
           video.playsInline = true;
           video.setAttribute('aria-label', title);
 
-          if (item.image_url) {
-            video.poster = item.image_url;
+          const poster = item.image_url ||
+            fallbackVideo?.getAttribute('poster') ||
+            fallbackImage;
+          if (poster) {
+            video.poster = poster;
           }
 
           const source = document.createElement('source');
-          source.src = item.video_url;
+          source.src = videoUrl;
 
           const mimeTypes = {
             mp4: 'video/mp4',
@@ -530,14 +588,36 @@
 
           source.type = mimeTypes[extension];
           video.appendChild(source);
+
+          let switchedToFallback = !item.video_url && Boolean(fallbackVideoSource);
+          video.addEventListener('error', () => {
+            if (!switchedToFallback && fallbackVideoSource) {
+              switchedToFallback = true;
+              source.src = fallbackVideoSource;
+              const fallbackExtension = fallbackVideoSource.split('?')[0].split('.').pop().toLowerCase();
+              source.type = mimeTypes[fallbackExtension] || '';
+              video.load();
+              return;
+            }
+
+            console.warn('[Public content] Vidéo indisponible dans gallery.');
+          });
+
           card.appendChild(video);
         } else {
+          if (fallbackVideoSource) {
+            const fallbackExtension = fallbackVideoSource.split('?')[0].split('.').pop().toLowerCase();
+            if (['mp4', 'webm', 'ogg'].includes(fallbackExtension)) {
+              const fallbackItem = { ...item, video_url: fallbackVideoSource };
+              return createGalleryCard(fallbackItem, fallbackCard);
+            }
+          }
+
           const link = createPublicLink(
             'Voir la vidéo',
-            item.video_url,
+            videoUrl,
             'btn btn--outline btn--sm'
           );
-
           if (link) card.appendChild(link);
         }
       }
@@ -546,25 +626,35 @@
       button.type = 'button';
       button.className = 'gallery-card__open';
 
-      if (item.image_url) {
-        button.dataset.galleryImage = item.image_url;
+      const imageUrl = item.image_url || fallbackImage;
+
+      if (imageUrl) {
+        button.dataset.galleryImage = imageUrl;
         button.dataset.galleryAlt = title;
         button.setAttribute('aria-label', 'Agrandir : ' + title);
 
         const image = document.createElement('img');
-        image.src = item.image_url;
+        image.src = imageUrl;
         image.alt = title;
         image.loading = 'lazy';
         image.decoding = 'async';
 
+        let switchedToFallback = !item.image_url && Boolean(fallbackImage);
         image.addEventListener('error', () => {
+          if (!switchedToFallback && fallbackImage) {
+            switchedToFallback = true;
+            button.dataset.galleryImage = fallbackImage;
+            image.src = fallbackImage;
+            return;
+          }
+
           image.hidden = true;
           button.disabled = true;
           button.removeAttribute('data-gallery-image');
           console.warn(
             '[Public content] Image indisponible dans gallery.'
           );
-        }, { once: true });
+        });
 
         button.appendChild(image);
 
@@ -612,7 +702,6 @@
     const additionalCards = [];
 
     rows.forEach((item) => {
-      const dynamicCard = createGalleryCard(item);
       const identity = normalizeGalleryIdentity(item.title);
 
       const matchingCard = Array.from(unmatchedStaticCards).find(
@@ -624,6 +713,8 @@
           return normalizeGalleryIdentity(heading?.textContent) === identity;
         }
       );
+
+      const dynamicCard = createGalleryCard(item, matchingCard);
 
       if (matchingCard) {
         if (matchingCard.classList.contains('gallery-card--featured')) {
@@ -734,8 +825,13 @@
     servicesGrid.replaceChildren(...cards);
   }
 
-    function normalizeSkillName(value) {
-    return String(value || '')
+  function normalizeSkillName(value) {
+    const source = String(value || '');
+    const localized = typeof window.translateSiteText === 'function'
+      ? window.translateSiteText(source)
+      : source;
+
+    return localized
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase()
@@ -754,7 +850,13 @@
   }
 
   function renderSkills(rows) {
-    if (!skillsStack || !Array.isArray(rows) || !rows.length) return;
+    if (!Array.isArray(rows) || !rows.length) return;
+    const publishedRows = rows.filter((skill) => skill && skill.published === true);
+    if (!publishedRows.length) return;
+    if (typeof window.updateTechnologyMarquee === 'function') {
+      window.updateTechnologyMarquee(publishedRows);
+    }
+    if (!skillsStack) return;
 
     const staticItems = new Map();
 
@@ -766,6 +868,10 @@
         staticItems.set(key, item);
       }
     });
+
+    const publishedNames = new Set(
+      publishedRows.map((skill) => normalizeSkillName(skill.name)).filter(Boolean)
+    );
 
     const panels = new Map();
 
@@ -783,6 +889,12 @@
       });
     });
 
+    // Keep the original portfolio skills visible, while allowing a published
+    // admin entry to replace its static counterpart or add a new item.
+    staticItems.forEach((item, name) => {
+      if (publishedNames.has(name)) item.remove();
+    });
+
     const iconByCategory = {
       frontend: 'fa-solid fa-code',
       design: 'fa-solid fa-pen-ruler',
@@ -792,7 +904,7 @@
 
     const grouped = new Map();
 
-    rows.forEach((skill) => {
+    publishedRows.forEach((skill) => {
       const key = skillCategoryKey(skill.category);
 
       if (!grouped.has(key)) grouped.set(key, []);
@@ -829,6 +941,11 @@
         target = createPanel(category, key);
         panels.set(key, target);
       }
+
+      const retainedLegacyItems = Array.from(target.list.children).filter((item) => {
+        const name = item.querySelector('.tech__name');
+        return !publishedNames.has(normalizeSkillName(name && name.textContent));
+      });
 
       const cards = group.map((skill) => {
         const name = String(skill.name || 'Compétence').trim();
@@ -896,7 +1013,7 @@
         return item;
       });
 
-      target.list.replaceChildren(...cards);
+      target.list.replaceChildren(...retainedLegacyItems, ...cards);
     });
   }
   const requests = [];

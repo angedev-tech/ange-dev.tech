@@ -42,7 +42,7 @@
 
 .showcase-3d__stage {
   position: relative;
-  min-height: clamp(34rem, 58vw, 43rem);
+  min-height: clamp(28rem, 50vw, 36rem);
   overflow: hidden;
   perspective: 1500px;
   perspective-origin: 50% 44%;
@@ -70,8 +70,8 @@
   left: 50%;
   display: flex;
   flex-direction: column;
-  width: min(47rem, calc(100% - 2rem));
-  min-height: 31rem;
+  width: min(40rem, calc(100% - 2rem));
+  min-height: 25.5rem;
   overflow: hidden;
   border: 1px solid rgba(148, 163, 184, 0.34);
   border-radius: 1.1rem;
@@ -143,7 +143,7 @@
 
 .showcase-3d__screen {
   display: grid;
-  min-height: 15rem;
+  min-height: 11.5rem;
   aspect-ratio: 16 / 8.3;
   place-items: center;
   overflow: hidden;
@@ -154,14 +154,14 @@
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 15rem;
+  min-height: 11.5rem;
   object-fit: cover;
   object-position: center top;
 }
 
 .showcase-3d__document {
   display: flex;
-  min-height: 15rem;
+  min-height: 11.5rem;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -433,22 +433,22 @@
 
 @media (max-width: 700px) {
   .showcase-3d__stage {
-    min-height: 38rem;
+    min-height: 31rem;
     perspective: 1000px;
   }
 
   .showcase-3d__card {
     width: calc(100% - 1.1rem);
-    min-height: 32rem;
+    min-height: 26rem;
   }
 
   .showcase-3d__screen,
   .showcase-3d__screen img {
-    min-height: 12rem;
+    min-height: 9.5rem;
   }
 
   .showcase-3d__document {
-    min-height: 12rem;
+    min-height: 9.5rem;
   }
 
   .showcase-3d__content {
@@ -483,5 +483,119 @@
   .showcase-3d[data-enhanced="true"]:not(.is-visible) {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Keep project previews fully framed instead of clipping the card content. */
+.showcase-3d__stage {
+  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.showcase-3d[data-showcase="projects"] .showcase-3d__stage {
+  min-height: clamp(32rem, 50vw, 38rem);
+}
+
+.showcase-3d[data-showcase="projects"] .showcase-3d__card {
+  width: min(34rem, calc(100% - 2rem));
+  min-height: 0;
+}
+
+.showcase-3d[data-showcase="projects"] .showcase-3d__screen {
+  min-height: clamp(10rem, 27vw, 18rem);
+  margin: 0.75rem 1rem 0;
+  aspect-ratio: 16 / 7;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  border-radius: 0.85rem;
+  background: #f1f5f9;
+  box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.12);
+}
+
+.showcase-3d[data-showcase="projects"] .showcase-3d__screen img {
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+}
+
+.showcase-3d[data-showcase="projects"] .showcase-3d__content {
+  padding: 0.85rem 1.1rem 1rem;
+}
+
+.showcase-3d[data-showcase="projects"] .showcase-3d__details-content {
+  max-height: min(28vh, 12rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .showcase-3d[data-showcase="projects"] .showcase-3d__stage {
+    min-height: clamp(32rem, 70vw, 36rem);
+  }
+
+  .showcase-3d[data-showcase="projects"] .showcase-3d__card {
+    width: min(33rem, calc(100% - 1.5rem));
+  }
+}
+
+@media (max-width: 700px) {
+  .showcase-3d[data-showcase="projects"] .showcase-3d__stage {
+    min-height: clamp(30rem, 92vw, 34rem);
+  }
+
+  .showcase-3d[data-showcase="projects"] .showcase-3d__card {
+    width: calc(100% - 1rem);
+  }
+
+  .showcase-3d[data-showcase="projects"] .showcase-3d__screen {
+    min-height: clamp(9rem, 28vw, 11rem);
+    max-height: 15rem;
+    margin-inline: 0.65rem;
+  }
+
+  .showcase-3d[data-showcase="projects"] .showcase-3d__content {
+    padding: 0.75rem 0.85rem 0.9rem;
+  }
+}
+
+.showcase-3d__controls {
+  position: relative;
+  z-index: 20;
+}
+
+.showcase-3d[data-showcase="certificates"] .showcase-3d__stage {
+  min-height: clamp(34rem, 52vw, 40rem);
+}
+
+.showcase-3d[data-showcase="certificates"] .showcase-3d__card {
+  width: min(34rem, calc(100% - 2rem));
+  min-height: 0;
+}
+
+.showcase-3d[data-showcase="certificates"] .showcase-3d__screen {
+  min-height: 10rem;
+  max-height: 18rem;
+  margin: 0.75rem 1rem 0;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  border-radius: 0.85rem;
+}
+
+.showcase-3d[data-showcase="certificates"] .showcase-3d__screen img {
+  min-height: 0;
+}
+
+@media (max-width: 700px) {
+  .showcase-3d[data-showcase="certificates"] .showcase-3d__stage {
+    min-height: clamp(32rem, 85vw, 36rem);
+  }
+
+  .showcase-3d[data-showcase="certificates"] .showcase-3d__card {
+    width: calc(100% - 1rem);
+  }
+
+  .showcase-3d[data-showcase="certificates"] .showcase-3d__screen {
+    min-height: 9.5rem;
+    max-height: 13rem;
+    margin-inline: 0.65rem;
   }
 }

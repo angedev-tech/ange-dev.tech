@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
   <meta name="description" content="Projets web d’Angelo Koffi : découvrez Youth_Connect et son portfolio personnel, leurs objectifs et leurs technologies." />
   <title>Portfolio | Angedev.tech</title>
   <link rel="canonical" href="https://ange-dev-tech.vercel.app/html/portfolio.html" />
@@ -21,6 +22,13 @@
   <link rel="stylesheet" href="../assets/css/cursor.css" />
 </head>
 <body data-page="portfolio">
+  <div class="site-preloader" role="status" aria-live="polite" aria-label="Chargement du site">
+    <div class="site-preloader__content">
+      <img class="site-preloader__logo" src="../images/logos/logo-angelo.jpg" alt="" width="84" height="84" />
+      <span class="site-preloader__spinner" aria-hidden="true"></span>
+      <span class="site-preloader__label">Chargement…</span>
+    </div>
+  </div>
   <!-- ========== HEADER — Bleu épinglé ========== -->
   <header class="header" id="header">
     <nav class="nav container">
@@ -58,7 +66,7 @@
       <div class="container">
         <div class="section__header">
           <span class="section__eyebrow">Mes réalisations</span>
-          <h2 class="section__title">Projets récents</h2>
+          <h1 class="section__title">Projets récents</h1>
           <p class="section__subtitle">Chaque projet est une nouvelle occasion d'apprendre et de progresser.</p>
         </div>
 
@@ -80,18 +88,23 @@
             </div>
             <div class="project-card__body">
               <h3 class="project-card__title">Youth_Connect</h3>
-              <p class="project-card__desc">Youth_Connect est une plateforme de forum communautaire pensée pour les
+              <details class="project-details">
+                <summary>Voir les détails du projet</summary>
+                <div class="project-details__content">
+                  <p class="project-card__desc">Youth_Connect est une plateforme de forum communautaire pensée pour les
                 jeunes africains francophones. Elle permet de poser des questions, partager des ressources et collaborer
                 autour de thématiques clés : études, emploi, entrepreneuriat, développement web et intelligence
                 artificielle. Le projet intègre Firebase Firestore pour la synchronisation en temps réel et propose une
                 gestion complète des comptes utilisateurs.</p>
-              <div class="project-card__tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span
+                  <div class="project-card__tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span
                   class="tag">Responsive</span></div>
-              <div class="project-card__actions">
-                <a href="#yc-detail-modal" class="btn btn--outline btn--sm" onclick="ycOpen(event)">Aperçu</a>
-                <a href="https://youth-connect-eight.vercel.app/" class="btn btn--primary btn--sm" target="_blank"
+                  <div class="project-card__actions">
+                    <a href="#yc-detail-modal" class="btn btn--outline btn--sm" onclick="ycOpen(event)">Aperçu</a>
+                    <a href="https://youth-connect-eight.vercel.app/" class="btn btn--primary btn--sm" target="_blank"
                   rel="noopener noreferrer">Voir le projet</a>
-              </div>
+                  </div>
+                </div>
+              </details>
             </div>
           </article>
 
@@ -102,13 +115,18 @@
             </div>
             <div class="project-card__body">
               <h3 class="project-card__title">Portfolio Angedev.tech</h3>
-              <p class="project-card__desc">Portfolio personnel conçu pour présenter mon parcours, mes compétences et mes réalisations.</p>
-              <div class="project-card__tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span
+              <details class="project-details">
+                <summary>Voir les détails du projet</summary>
+                <div class="project-details__content">
+                  <p class="project-card__desc">Portfolio personnel conçu pour présenter mon parcours, mes compétences et mes réalisations.</p>
+                  <div class="project-card__tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span
                   class="tag">JavaScript</span><span class="tag">Responsive</span></div>
-              <div class="project-card__actions">
-                <a href="https://ange-dev-tech.vercel.app/" class="btn btn--primary btn--sm" target="_blank"
+                  <div class="project-card__actions">
+                    <a href="https://ange-dev-tech.vercel.app/" class="btn btn--primary btn--sm" target="_blank"
                   rel="noopener noreferrer">Voir le site</a>
-              </div>
+                  </div>
+                </div>
+              </details>
             </div>
           </article>
         </div>
@@ -321,5 +339,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/public-content.js"></script>
   <script src="../assets/js/cursor.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/preloader.js"></script>
 </body>
 </html>

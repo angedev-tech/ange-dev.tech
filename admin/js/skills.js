@@ -69,6 +69,7 @@
     const columns = [
       { key: 'name', label: 'Nom' },
       { key: 'category', label: 'Catégorie' },
+      { key: 'image_url', label: 'Icône / photo', render: (value) => value ? 'Ajoutée' : '—' },
       { key: 'proficiency_label', label: 'Niveau' },
       { key: 'proficiency', label: 'Pourcentage', render: (value, row) => row.proficiency == null ? '' : row.proficiency + '%' },
       { key: 'published', label: 'Publié', type: 'boolean' },
@@ -105,7 +106,21 @@
     if (options.max !== undefined) input.max = String(options.max);
     if (options.step !== undefined) input.step = String(options.step);
     if (options.placeholder) input.placeholder = options.placeholder;
+    if (options.accept) input.accept = options.accept;
     group.append(label, input);
+
+    if (options.suggestions && input.type === 'text') {
+      const suggestions = document.createElement('datalist');
+      suggestions.id = inputId + '-suggestions';
+      options.suggestions.forEach((suggestion) => {
+        const option = document.createElement('option');
+        option.value = String(suggestion);
+        suggestions.appendChild(option);
+      });
+      input.setAttribute('list', suggestions.id);
+      group.appendChild(suggestions);
+    }
+
     form.appendChild(group);
     return input;
   }
@@ -133,7 +148,7 @@
     const title = document.createElement('h2');
     title.className = 'modal__title';
     title.id = 'skillModalTitle';
-    title.textContent = isEditing ? 'Modifier la compétence' : 'Nouvelle compétence';
+    title.textContent = isEditing ? 'Modifier cet élément du parcours' : 'Ajouter une technologie ou un outil';
     const closeButton = document.createElement('button');
     closeButton.type = 'button';
     closeButton.className = 'modal__close';
@@ -151,11 +166,87 @@
     errorMessage.hidden = true;
     body.appendChild(errorMessage);
 
-    addTextField(body, 'Nom de la compétence', 'name', skill && skill.name, { required: true, placeholder: 'Ex. JavaScript' });
-    addTextField(body, 'Catégorie', 'category', skill && skill.category, { placeholder: 'Ex. Développement web' });
+    addTextField(body, 'Nom de la technologie ou de l’outil', 'name', skill && skill.name, { required: true, placeholder: 'Ex. JavaScript, Git, Figma' });
+    addTextField(body, 'Catégorie', 'category', skill && skill.category, {
+      placeholder: 'Choisir ou saisir une catégorie',
+      suggestions: [
+        'Langages de programmation',
+        'Langages et frameworks',
+        'Développement frontend',
+        'Développement backend',
+        'Technologies frontend',
+        'Technologies backend',
+        'Bases de données',
+        'Outils et méthodes',
+        'Outils de développement',
+        'Design et UI',
+        'Design et prototypage',
+        'Cloud et déploiement',
+        'Méthodes de travail',
+        'DevOps'
+      ]
+    });
     addTextField(body, 'Niveau (%)', 'proficiency', skill && skill.proficiency, { type: 'number', min: 0, max: 100, step: 1 });
     addTextField(body, 'Libellé du niveau', 'proficiency_label', skill && skill.proficiency_label, { placeholder: 'Ex. Avancé' });
     addTextField(body, 'Ordre d’affichage', 'display_order', skill ? skill.display_order : nextDisplayOrder, { type: 'number', min: 0, step: 1, required: true });
+
+    const imageFileInput = addTextField(body, 'Icône ou photo', 'image_file', null, {
+      type: 'file',
+      accept: 'image/jpeg,image/png,image/webp'
+    });
+    const imageHint = document.createElement('small');
+    imageHint.className = 'form__hint';
+    imageHint.textContent = 'JPEG, PNG ou WebP · 3 Mo maximum. Une URL d’image peut aussi être utilisée.';
+    imageFileInput.parentElement.appendChild(imageHint);
+    const imageUrlInput = addTextField(body, 'Ou URL de l’icône / photo', 'image_url', skill && skill.image_url, {
+      type: 'url',
+      placeholder: 'https://…'
+    });
+    const imagePreview = document.createElement('img');
+    imagePreview.className = 'admin-skill-form__image-preview';
+    imagePreview.alt = 'Aperçu de l’icône ou de la photo';
+    imagePreview.hidden = !skill || !skill.image_url;
+    if (skill && skill.image_url) imagePreview.src = skill.image_url;
+    imageUrlInput.parentElement.appendChild(imagePreview);
+
+    const removeImageGroup = document.createElement('div');
+    removeImageGroup.className = 'form__group';
+    const removeImageLabel = document.createElement('label');
+    removeImageLabel.className = 'admin-skill-form__published';
+    const removeImageInput = document.createElement('input');
+    removeImageInput.type = 'checkbox';
+    removeImageInput.name = 'remove_image';
+    const removeImageText = document.createElement('span');
+    removeImageText.textContent = 'Supprimer l’icône ou la photo actuelle';
+    removeImageLabel.append(removeImageInput, removeImageText);
+    removeImageGroup.appendChild(removeImageLabel);
+    body.appendChild(removeImageGroup);
+
+    imageFileInput.addEventListener('change', () => {
+      const file = imageFileInput.files && imageFileInput.files[0];
+      if (!file) return;
+      imagePreview.src = URL.createObjectURL(file);
+      imagePreview.hidden = false;
+      imageUrlInput.value = '';
+      removeImageInput.checked = false;
+    });
+    imageUrlInput.addEventListener('input', () => {
+      const url = imageUrlInput.value.trim();
+      if (url) {
+        imagePreview.src = url;
+        imagePreview.hidden = false;
+        removeImageInput.checked = false;
+      } else if (!imageFileInput.files.length) {
+        imagePreview.hidden = true;
+      }
+    });
+    removeImageInput.addEventListener('change', () => {
+      if (removeImageInput.checked) {
+        imageFileInput.value = '';
+        imageUrlInput.value = '';
+        imagePreview.hidden = true;
+      }
+    });
 
     const publishedGroup = document.createElement('div');
     publishedGroup.className = 'form__group';
@@ -166,7 +257,7 @@
     publishedInput.name = 'published';
     publishedInput.checked = skill ? skill.published === true : false;
     const publishedText = document.createElement('span');
-    publishedText.textContent = 'Publier cette compétence sur le site';
+    publishedText.textContent = 'Afficher cet élément sur le site';
     publishedLabel.append(publishedInput, publishedText);
     publishedGroup.appendChild(publishedLabel);
     body.appendChild(publishedGroup);
@@ -180,7 +271,7 @@
     const submitButton = document.createElement('button');
     submitButton.type = 'submit';
     submitButton.className = 'btn btn--primary';
-    submitButton.textContent = isEditing ? 'Enregistrer les modifications' : 'Créer la compétence';
+    submitButton.textContent = isEditing ? 'Enregistrer les modifications' : 'Ajouter au parcours';
     footer.append(cancelButton, submitButton);
     form.appendChild(body);
     form.appendChild(footer);
@@ -227,9 +318,26 @@
         return;
       }
 
+      let imageUrl = skill && skill.image_url || null;
+      if (imageUrlInput.value.trim()) {
+        try {
+          const parsedImageUrl = new URL(imageUrlInput.value.trim());
+          if (parsedImageUrl.protocol !== 'https:' && parsedImageUrl.protocol !== 'http:') {
+            throw new Error('L’URL doit commencer par http:// ou https://.');
+          }
+          imageUrl = parsedImageUrl.href;
+        } catch (error) {
+          errorMessage.textContent = error.message || 'Saisissez une URL d’image valide.';
+          errorMessage.hidden = false;
+          return;
+        }
+      }
+      if (removeImageInput.checked) imageUrl = null;
+
       const payload = {
         name: form.elements.name.value.trim(),
         category: form.elements.category.value.trim() || null,
+        image_url: imageUrl,
         proficiency,
         proficiency_label: form.elements.proficiency_label.value.trim() || null,
         published: publishedInput.checked,
@@ -239,7 +347,13 @@
       submitButton.disabled = true;
       submitButton.textContent = 'Enregistrement…';
       errorMessage.hidden = true;
+      let uploaded = null;
       try {
+        if (imageFileInput.files[0]) {
+          const ownerId = await window.getAdminUserId();
+          uploaded = await window.uploadAdminAsset('skill-icons', imageFileInput.files[0], ownerId);
+          payload.image_url = uploaded.url;
+        }
         if (isEditing) {
           const { error } = await window.supabase
             .from('skills')
@@ -247,20 +361,32 @@
             .eq('id', skill.id);
           if (error) throw error;
         } else {
-          const { data, error: sessionError } = await window.supabase.auth.getSession();
-          if (sessionError) throw sessionError;
-          const ownerId = data.session && data.session.user && data.session.user.id;
-          if (!ownerId) throw new Error('Session administrateur introuvable. Reconnectez-vous puis réessayez.');
+          const ownerId = await window.getAdminUserId();
           const { error } = await window.supabase
             .from('skills')
             .insert({ ...payload, owner_id: ownerId });
           if (error) throw error;
         }
 
+        if (skill && skill.image_url && skill.image_url !== payload.image_url) {
+          try {
+            await window.removeAdminAsset('skill-icons', skill.image_url);
+          } catch (cleanupError) {
+            console.warn('[Skills] Ancienne image non supprimée :', cleanupError);
+          }
+        }
+
         closeModal(false);
         window.showToast(isEditing ? 'Compétence mise à jour.' : 'Compétence créée.', 'success');
         await loadSkills();
       } catch (err) {
+        if (uploaded) {
+          try {
+            await window.removeAdminAsset('skill-icons', uploaded.url);
+          } catch (cleanupError) {
+            console.warn('[Skills] Image téléversée non supprimée après échec :', cleanupError);
+          }
+        }
         console.error('[Skills] Save error:', err);
         errorMessage.textContent = 'Enregistrement impossible : ' + (err.message || 'une erreur inattendue est survenue.');
         errorMessage.hidden = false;

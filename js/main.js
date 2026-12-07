@@ -9,11 +9,17 @@ const logoHref = isHomePage ? 'images/logos/logo-angelo.jpg' : '../images/logos/
 const projectRequestHref = `${pagePrefix}demander-projet.html`;
 const navigationItems = [
   { label: 'Accueil', href: homeHref, page: 'accueil', icon: 'fa-house' },
-  { label: 'Produits', href: `${pagePrefix}portfolio.html`, page: 'portfolio', icon: 'fa-cube' },
+  { label: 'Projets', href: `${pagePrefix}portfolio.html`, page: 'portfolio', icon: 'fa-cube' },
   { label: 'Services', href: `${pagePrefix}services.html`, page: 'services', icon: 'fa-gear' },
   { label: 'À propos', href: `${pagePrefix}a-propos.html`, page: 'apropos', icon: 'fa-user' },
   { label: 'Galerie', href: `${pagePrefix}galerie.html`, page: 'galerie', icon: 'fa-image' },
   { label: 'Contact', href: `${pagePrefix}contact.html`, page: 'contact', icon: 'fa-envelope' }
+];
+const explorerItems = [
+  { label: 'Compétences', href: `${pagePrefix}competences.html`, page: 'competences' },
+  { label: 'Certifications', href: `${pagePrefix}certification.html`, page: 'certification' },
+  { label: 'Parcours', href: `${pagePrefix}parcours.html`, page: 'parcours' },
+  { label: 'Blog', href: `${pagePrefix}blog.html`, page: 'blog' }
 ];
 const savedTheme = (() => {
   try {
@@ -29,7 +35,8 @@ function setTheme(theme) {
   const isDark = theme === 'dark';
   themeToggle.setAttribute('aria-pressed', String(isDark));
   themeToggle.setAttribute('aria-label', isDark ? 'Activer le thème clair' : 'Activer le thème sombre');
-  themeToggle.innerHTML = `<i class="fa-solid ${isDark ? 'fa-sun' : 'fa-moon'}" aria-hidden="true"></i><span>${isDark ? 'Mode clair' : 'Mode sombre'}</span>`;
+  themeToggle.setAttribute('title', isDark ? 'Activer le thème clair' : 'Activer le thème sombre');
+  themeToggle.innerHTML = `<i class="fa-solid ${isDark ? 'fa-sun' : 'fa-moon'}" aria-hidden="true"></i>`;
 }
 
 setTheme(savedTheme === 'light' ? 'light' : 'dark');
@@ -43,6 +50,7 @@ if (navList) {
   navList.innerHTML = navigationItems.map(({ label, href, page, icon }, index) =>
     `<li class="nav__item" style="--nav-order:${index}"><a href="${href}" class="nav__link" data-page="${page}"><i class="fa-solid ${icon}" aria-hidden="true"></i><span>${label}</span></a></li>`
   ).join('') +
+    `<li class="nav__item nav__more" style="--nav-order:${navigationItems.length}"><details class="nav__more-details"><summary class="nav__link nav__more-summary"><i class="fa-solid fa-compass" aria-hidden="true"></i><span>Explorer</span><i class="fa-solid fa-chevron-down nav__more-chevron" aria-hidden="true"></i></summary><ul class="nav__sublist">${explorerItems.map(({ label, href, page }) => `<li><a href="${href}" class="nav__link" data-page="${page}">${label}</a></li>`).join('')}</ul></details></li>` +
     `<li class="nav__actions"><button type="button" class="theme-toggle"></button></li>`;
   themeToggle = navList.querySelector('.theme-toggle');
   setTheme(document.documentElement.dataset.theme);
@@ -73,6 +81,8 @@ if (navToggle && navList) {
   });
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
+    const moreDetails = navList.querySelector('.nav__more-details');
+    if (moreDetails) moreDetails.open = false;
     navList.classList.remove('nav__list--open');
     navToggle.classList.remove('nav__toggle--open');
     navToggle.setAttribute('aria-expanded', 'false');
@@ -86,6 +96,10 @@ document.querySelectorAll('.nav__link[data-page]').forEach((link) => {
   if (isCurrentPage) link.setAttribute('aria-current', 'page');
   else link.removeAttribute('aria-current');
 });
+
+const currentExplorerLink = navList && navList.querySelector('.nav__sublist .nav__link--active');
+const explorerSummary = navList && navList.querySelector('.nav__more-summary');
+if (currentExplorerLink && explorerSummary) explorerSummary.classList.add('nav__link--active');
 
 if (navList && themeToggle) {
   themeToggle.type = 'button';
@@ -113,6 +127,7 @@ if (footer) {
   ];
   const moreLinks = [
     { label: 'Compétences', href: `${pagePrefix}competences.html` },
+    { label: 'Certifications', href: `${pagePrefix}certification.html` },
     { label: 'Parcours', href: `${pagePrefix}parcours.html` },
     { label: 'Blog', href: `${pagePrefix}blog.html` },
     { label: 'Collaboration', href: projectRequestHref },
