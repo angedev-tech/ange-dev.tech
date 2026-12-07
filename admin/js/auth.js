@@ -102,7 +102,7 @@
 
       if (!supabaseReady()) {
         console.error('[Auth] Logout impossible : client Supabase non initialisé.');
-        window.location.href = '/admin/login.html';
+        window.location.href = '/admin-angede.tech/login.html';
         return;
       }
 
@@ -111,7 +111,7 @@
       } catch (err) {
         console.error('[Auth] Logout error:', err);
       } finally {
-        window.location.href = '/admin/login.html';
+        window.location.href = '/admin-angede.tech/login.html';
       }
     });
   }

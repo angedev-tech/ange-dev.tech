@@ -7,14 +7,14 @@
 (function () {
   'use strict';
 
-  const isLoginPage = window.location.pathname.endsWith('/admin/login.html');
+  const isLoginPage = window.location.pathname.endsWith('/admin-angede.tech/login.html');
   const isLogoutPage = window.location.pathname.endsWith('/admin/logout.html');
 
   async function initGuard() {
     if (!window.supabaseReady || !window.supabase || !window.supabase.auth) {
       console.error('[AdminGuard] Client Supabase non initialisé. Vérifiez admin/js/supabaseClient.js et admin/js/config.js.');
       if (!isLoginPage && !isLogoutPage) {
-        window.location.href = '/admin/login.html';
+        window.location.href = '/admin-angede.tech/login.html';
       }
       return;
     }
@@ -23,7 +23,7 @@
 
     if (error || !session) {
       if (!isLoginPage && !isLogoutPage) {
-        window.location.href = '/admin/login.html';
+        window.location.href = '/admin-angede.tech/login.html';
       }
       return;
     }
@@ -41,7 +41,7 @@
     const isAdmin = await window.verifyAdminRole();
     if (!isAdmin) {
       await window.supabase.auth.signOut();
-      window.location.href = '/admin/login.html?error=unauthorized';
+      window.location.href = '/admin-angede.tech/login.html?error=unauthorized';
     }
   }
 
