@@ -96,6 +96,13 @@
   color: var(--color-primary, #2563eb);
 }
 
+.tech__icon-image {
+  width: 1.5rem;
+  height: 1.5rem;
+  justify-self: center;
+  object-fit: contain;
+}
+
 .tech--learning>i {
   color: #d97706;
 }

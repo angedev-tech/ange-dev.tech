@@ -51,9 +51,10 @@
 
     const name = String(technology.name || '').trim();
     const iconFile = technology.icon || ICON_BY_NAME[normalizedName(name)];
-    if (iconFile) {
+    const iconSource = technology.image_url || (iconFile ? ICONS + iconFile : null);
+    if (iconSource) {
       const icon = document.createElement('img');
-      icon.src = ICONS + iconFile;
+      icon.src = iconSource;
       icon.alt = '';
       icon.width = 40;
       icon.height = 40;
@@ -99,9 +100,14 @@
     rows.forEach((skill) => {
       const name = String(skill && skill.name || '').trim();
       const key = normalizedName(name);
-      if (!name || !key || knownNames.has(key) || skill.published !== true) return;
+      if (!name || !key || skill.published !== true) return;
+      if (knownNames.has(key)) {
+        const existing = technologies.find((item) => normalizedName(item.name) === key);
+        if (existing && skill.image_url) existing.image_url = skill.image_url;
+        return;
+      }
       knownNames.add(key);
-      technologies.push({ name });
+      technologies.push({ name, image_url: skill.image_url || null });
     });
 
     render(technologies);

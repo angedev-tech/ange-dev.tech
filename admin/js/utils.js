@@ -120,6 +120,7 @@
 
   const adminStorageBuckets = {
     'project-images': { maxSize: 5 * 1024 * 1024, allowedTypes: ['image/jpeg', 'image/png', 'image/webp'] },
+    'skill-icons': { maxSize: 3 * 1024 * 1024, allowedTypes: ['image/jpeg', 'image/png', 'image/webp'] },
     'certificate-images': { maxSize: 5 * 1024 * 1024, allowedTypes: ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'] },
     'gallery-images': { maxSize: 10 * 1024 * 1024, allowedTypes: ['image/jpeg', 'image/png', 'image/webp'] },
     'profile-avatars': { maxSize: 3 * 1024 * 1024, allowedTypes: ['image/jpeg', 'image/png', 'image/webp'] }

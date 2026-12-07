@@ -208,6 +208,11 @@
     imagePreview.hidden = !skill || !skill.image_url;
     if (skill && skill.image_url) imagePreview.src = skill.image_url;
     imageUrlInput.parentElement.appendChild(imagePreview);
+    let previewObjectUrl = null;
+    function releasePreviewUrl() {
+      if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+      previewObjectUrl = null;
+    }
 
     const removeImageGroup = document.createElement('div');
     removeImageGroup.className = 'form__group';
@@ -225,14 +230,18 @@
     imageFileInput.addEventListener('change', () => {
       const file = imageFileInput.files && imageFileInput.files[0];
       if (!file) return;
-      imagePreview.src = URL.createObjectURL(file);
+      releasePreviewUrl();
+      previewObjectUrl = URL.createObjectURL(file);
+      imagePreview.src = previewObjectUrl;
       imagePreview.hidden = false;
       imageUrlInput.value = '';
       removeImageInput.checked = false;
     });
     imageUrlInput.addEventListener('input', () => {
       const url = imageUrlInput.value.trim();
+      releasePreviewUrl();
       if (url) {
+        imageFileInput.value = '';
         imagePreview.src = url;
         imagePreview.hidden = false;
         removeImageInput.checked = false;
@@ -242,6 +251,7 @@
     });
     removeImageInput.addEventListener('change', () => {
       if (removeImageInput.checked) {
+        releasePreviewUrl();
         imageFileInput.value = '';
         imageUrlInput.value = '';
         imagePreview.hidden = true;
@@ -281,6 +291,7 @@
     document.body.appendChild(backdrop);
 
     function closeModal(restoreFocus) {
+      releasePreviewUrl();
       backdrop.remove();
       document.removeEventListener('keydown', onKeyDown);
       if (restoreFocus && previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
@@ -408,6 +419,13 @@
         try {
           const { error } = await window.supabase.from('skills').delete().eq('id', skill.id);
           if (error) throw error;
+          if (skill.image_url) {
+            try {
+              await window.removeAdminAsset('skill-icons', skill.image_url);
+            } catch (cleanupError) {
+              console.warn('[Skills] Image non supprimée après suppression de la compétence :', cleanupError);
+            }
+          }
           window.showToast('Compétence supprimée.', 'success');
           await loadSkills();
         } catch (err) {

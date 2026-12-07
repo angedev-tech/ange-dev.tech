@@ -981,13 +981,32 @@
         item.classList.toggle('tech--learning', learning);
         item.dataset.level = String(level);
 
+        let imageIcon = item.querySelector('.tech__icon-image');
         let icon = item.querySelector('i');
-
-        if (!icon) {
-          icon = document.createElement('i');
-          icon.className = iconByCategory[key] || 'fa-solid fa-code';
-          icon.setAttribute('aria-hidden', 'true');
-          item.prepend(icon);
+        if (skill.image_url) {
+          if (!imageIcon) {
+            imageIcon = document.createElement('img');
+            imageIcon.className = 'tech__icon-image';
+            imageIcon.alt = '';
+            imageIcon.setAttribute('aria-hidden', 'true');
+            item.prepend(imageIcon);
+          }
+          imageIcon.onerror = () => {
+            const fallbackIcon = document.createElement('i');
+            fallbackIcon.className = iconByCategory[key] || 'fa-solid fa-code';
+            fallbackIcon.setAttribute('aria-hidden', 'true');
+            imageIcon.replaceWith(fallbackIcon);
+          };
+          imageIcon.src = skill.image_url;
+          if (icon) icon.remove();
+        } else {
+          if (imageIcon) imageIcon.remove();
+          if (!icon) {
+            icon = document.createElement('i');
+            icon.className = iconByCategory[key] || 'fa-solid fa-code';
+            icon.setAttribute('aria-hidden', 'true');
+            item.prepend(icon);
+          }
         }
 
         let nameElement = item.querySelector('.tech__name');
@@ -1042,7 +1061,7 @@
     requests.push(
       loadPublished(
         'skills',
-        'name,category,proficiency,proficiency_label,published,display_order,created_at'
+        'name,category,image_url,proficiency,proficiency_label,published,display_order,created_at'
       ).then((rows) => ['skills', rows])
     );
   }

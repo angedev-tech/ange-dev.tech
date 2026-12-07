@@ -284,6 +284,8 @@
         customValueReaders.set(field.name, () => selected.slice());
         renderSelected();
         renderChoices();
+        body.appendChild(group);
+        return;
       } else if (field.type === 'textarea') {
         input = document.createElement('textarea');
         input.className = 'form__textarea';
