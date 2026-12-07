@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/admin",
+      "destination": "/admin-angedev.tech",
+      "permanent": true
+    },
+    {
+      "source": "/admin/",
+      "destination": "/admin-angedev.tech",
+      "permanent": true
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/admin-angedev.tech/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/admin-angede.tech/:path*",
+      "destination": "/admin-angedev.tech/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/admin-angedev.tech",
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/admin-angedev.tech/:path*",
+      "destination": "/admin/:path*"
+    }
+  ]
+}

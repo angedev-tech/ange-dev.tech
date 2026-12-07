@@ -77,7 +77,7 @@
         }
 
         // Successful admin login
-        window.location.href = '/admin/index.html';
+        window.location.href = '/admin-angedev.tech';
       } catch (err) {
         console.error('[Auth] Login error:', err);
         if (loginError) {
@@ -102,7 +102,7 @@
 
       if (!supabaseReady()) {
         console.error('[Auth] Logout impossible : client Supabase non initialisé.');
-        window.location.href = '/admin-angede.tech/login.html';
+        window.location.href = '/admin-angedev.tech/login.html';
         return;
       }
 
@@ -111,7 +111,7 @@
       } catch (err) {
         console.error('[Auth] Logout error:', err);
       } finally {
-        window.location.href = '/admin-angede.tech/login.html';
+        window.location.href = '/admin-angedev.tech/login.html';
       }
     });
   }
