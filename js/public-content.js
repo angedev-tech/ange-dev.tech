@@ -84,6 +84,25 @@
         .eq('published', true)
         .order('display_order', { ascending: true })
         .order('created_at', { ascending: true });
+      if (error && table === 'skills' && error.code === '42703' &&
+          columns.split(',').some((column) => column.trim() === 'image_url') &&
+          String(error.message || '').includes('image_url')) {
+        console.warn(
+          '[Public content] La colonne skills.image_url est absente; appliquez la migration 006_skill_icons.sql. Les compétences seront chargées sans icônes distantes.'
+        );
+        const fallbackColumns = columns
+          .split(',')
+          .filter((column) => column.trim() !== 'image_url')
+          .join(',');
+        const fallbackResult = await supabase
+          .from(table)
+          .select(fallbackColumns)
+          .eq('published', true)
+          .order('display_order', { ascending: true })
+          .order('created_at', { ascending: true });
+        if (fallbackResult.error) throw fallbackResult.error;
+        return normalizeRows(Array.isArray(fallbackResult.data) ? fallbackResult.data : [], table);
+      }
       if (error) throw error;
       return normalizeRows(Array.isArray(data) ? data : [], table);
     } catch (error) {
