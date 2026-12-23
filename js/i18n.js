@@ -48,6 +48,9 @@ Contact|Contact
 Bonjour,|Hello,
 je suis|I am
 Angedev.tech|Angedev.tech
+Joyeux Noël !|Merry Christmas!
+Cap sur 2027 !|On to 2027!
+Bonne année 2027 !|Happy New Year 2027!
 Développeur web|Web developer
 Développeur web front-end|Front-end web developer
 Développeur web front-end en formation|Front-end web developer in training

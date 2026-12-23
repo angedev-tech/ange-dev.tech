@@ -1,0 +1,342 @@
+.fetes__greeting {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin: 0 0 0.75rem;
+  color: #f3cf82;
+  font: 400 clamp(1.7rem, 2.4vw, 2.4rem)/1.15 "Segoe Script", "Brush Script MT", "URW Chancery L", cursive;
+  font-size: clamp(1.7rem, 2.4vw, 2.4rem) !important;
+  letter-spacing: 0.015em;
+  text-shadow: 0 2px 18px rgba(212, 164, 73, 0.18);
+}
+
+.fetes__greeting-star {
+  width: 0.65em;
+  height: 0.65em;
+  flex: 0 0 auto;
+  color: #f6d17d;
+  filter: drop-shadow(0 0 5px rgba(255, 213, 122, 0.45));
+  pointer-events: none;
+}
+
+.fetes__greeting-tail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #ffdf97;
+  font: 500 0.62em/1 var(--font-display, "Poppins", sans-serif);
+  text-shadow: 0 0 9px rgba(255, 213, 122, 0.72);
+}
+
+.fetes__greeting-tail::before {
+  width: clamp(1.1rem, 2.5vw, 2.2rem);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 221, 143, 0.18), #f5d17c);
+  content: "";
+}
+
+.fetes__year {
+  display: inline-block;
+  color: #ffe6a1;
+  background: linear-gradient(110deg, #c08b30 10%, #fff0b0 38%, #d2a13f 56%, #fff5cd 74%, #b47a22 100%);
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fetes-year-glint 2.8s ease-out 1 both;
+}
+
+.fetes__greeting--new-year .fetes__greeting-star {
+  animation: fetes-star-flash 1.4s ease-in-out 2 both;
+}
+
+:root[data-fetes="noel"] .nav__logo {
+  position: relative;
+}
+
+.nav__logo .fetes__hat {
+  position: absolute;
+  z-index: 3;
+  display: block !important;
+  top: -0.75rem;
+  left: -1.3rem;
+  width: 1.25rem;
+  height: 1.05rem;
+  object-fit: contain;
+  transform: rotate(-12deg);
+  transform-origin: 70% 80%;
+  pointer-events: none;
+}
+
+:root[data-fetes="noel"] .hero__portrait-wrap {
+  position: relative;
+}
+
+.fetes__hangers {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fetes__hanging {
+  position: absolute;
+  top: calc(-1 * var(--fetes-length) - var(--fetes-size));
+  left: var(--fetes-x);
+  display: flex;
+  width: var(--fetes-size);
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+  transform-origin: 50% 0;
+  animation: fetes-sway 5.8s ease-in-out 2 both;
+  pointer-events: none;
+}
+
+.fetes__thread {
+  display: block;
+  width: 1px;
+  height: var(--fetes-length);
+  background: linear-gradient(to bottom, rgba(233, 213, 163, 0.35), rgba(255, 238, 193, 0.9));
+  box-shadow: 0 0 3px rgba(255, 230, 171, 0.35);
+}
+
+.fetes__hanging img {
+  display: block;
+  width: var(--fetes-size);
+  height: auto;
+  filter: drop-shadow(0 8px 11px rgba(1, 8, 24, 0.28));
+}
+
+.fetes__atmosphere {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fetes__atmosphere--noel {
+  background-image:
+    radial-gradient(circle at 14% 20%, rgba(226, 241, 255, 0.64) 0 0.8px, transparent 1.7px),
+    radial-gradient(circle at 62% 72%, rgba(226, 241, 255, 0.48) 0 0.8px, transparent 1.7px),
+    radial-gradient(circle at 35% 48%, rgba(226, 241, 255, 0.58) 0 0.8px, transparent 1.7px);
+  background-size: 127px 117px, 151px 139px, 173px 161px;
+  background-repeat: repeat;
+}
+
+.fetes__atmosphere--noel::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 58px;
+  background:
+    radial-gradient(1px 1px at 7% 22%, rgba(240, 248, 255, 0.8) 99%, transparent),
+    radial-gradient(1px 1px at 19% 73%, rgba(240, 248, 255, 0.58) 99%, transparent),
+    radial-gradient(1px 1px at 32% 42%, rgba(240, 248, 255, 0.7) 99%, transparent),
+    radial-gradient(1px 1px at 46% 88%, rgba(240, 248, 255, 0.68) 99%, transparent),
+    radial-gradient(1px 1px at 61% 32%, rgba(240, 248, 255, 0.64) 99%, transparent),
+    radial-gradient(1px 1px at 78% 69%, rgba(240, 248, 255, 0.76) 99%, transparent),
+    radial-gradient(1px 1px at 93% 24%, rgba(240, 248, 255, 0.65) 99%, transparent),
+    linear-gradient(to top, rgba(173, 205, 241, 0.13), transparent 82%);
+  background-size: 41px 19px, 53px 23px, 61px 25px, 47px 21px, 57px 22px, 49px 20px, 67px 24px, 100% 100%;
+  content: "";
+}
+
+.fetes__atmosphere--nouvel-an {
+  background-image:
+    radial-gradient(circle at 11% 22%, rgba(255, 219, 136, 0.78) 0 0.8px, transparent 1.8px),
+    radial-gradient(circle at 58% 64%, rgba(255, 219, 136, 0.58) 0 0.8px, transparent 1.8px),
+    radial-gradient(circle at 82% 34%, rgba(255, 219, 136, 0.68) 0 0.8px, transparent 1.8px);
+  background-size: 137px 127px, 163px 149px, 181px 167px;
+  background-repeat: repeat;
+}
+
+.fetes__flake,
+.fetes__twinkle,
+.fetes__snowflake {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.fetes__flake {
+  top: var(--fetes-top);
+  left: var(--fetes-left);
+  width: var(--fetes-size);
+  height: var(--fetes-size);
+  border-radius: 50%;
+  background: #e9f4ff;
+  box-shadow: 0 0 7px rgba(209, 232, 255, 0.62);
+  opacity: var(--fetes-opacity);
+  animation: fetes-settle var(--fetes-duration) ease-out 1 both;
+}
+
+.fetes__snowflake {
+  top: var(--fetes-top);
+  left: var(--fetes-left);
+  color: rgba(235, 246, 255, 0.86);
+  font-size: var(--fetes-size);
+  line-height: 1;
+  opacity: var(--fetes-opacity);
+  text-shadow: 0 0 9px rgba(200, 230, 255, 0.65);
+  animation: fetes-drift var(--fetes-duration) ease-out 1 both;
+}
+
+.fetes__twinkle {
+  top: var(--fetes-top);
+  left: var(--fetes-left);
+  width: var(--fetes-size);
+  height: var(--fetes-size);
+  color: #ffdc8a;
+  font-size: var(--fetes-size);
+  line-height: 1;
+  opacity: 0;
+  text-shadow: 0 0 9px rgba(255, 213, 122, 0.78);
+  animation: fetes-twinkle 2.8s ease-in-out 1 both;
+}
+
+.fetes__fireworks {
+  position: absolute;
+  z-index: 0;
+  height: auto;
+  opacity: 0.8;
+  pointer-events: none;
+  filter: drop-shadow(0 0 12px rgba(243, 192, 84, 0.2));
+  animation: fetes-firework 2.8s ease-out 1 both;
+}
+
+.fetes__mobile-hanger {
+  display: none;
+}
+
+.fetes__footer-art {
+  position: absolute;
+  z-index: 0;
+  top: 0.2rem;
+  left: 50%;
+  width: min(15rem, 70vw);
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.2));
+}
+
+:root[data-fetes="noel"] .footer__grid {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-theme="light"] .fetes__greeting {
+  color: #ffe3a3;
+  text-shadow: 0 2px 16px rgba(255, 213, 122, 0.2);
+}
+
+:root[data-theme="light"] .fetes__greeting-star {
+  color: #ffe3a3;
+}
+
+:root[data-theme="light"] .fetes__thread {
+  background: linear-gradient(to bottom, rgba(156, 112, 38, 0.25), rgba(177, 122, 31, 0.82));
+}
+
+@keyframes fetes-sway {
+  0%, 100% { transform: translateX(-50%) rotate(0deg); }
+  25% { transform: translateX(-50%) rotate(2.2deg); }
+  75% { transform: translateX(-50%) rotate(-2.2deg); }
+}
+
+@keyframes fetes-drift {
+  0% { transform: translate3d(0, -7px, 0); opacity: 0; }
+  18% { opacity: var(--fetes-opacity); }
+  82% { opacity: var(--fetes-opacity); }
+  100% { transform: translate3d(12px, 24px, 0); opacity: 0; }
+}
+
+@keyframes fetes-settle {
+  0% { transform: translate3d(0, -8px, 0); opacity: 0; }
+  20%, 72% { opacity: var(--fetes-opacity); }
+  100% { transform: translate3d(8px, 14px, 0); opacity: var(--fetes-opacity); }
+}
+
+@keyframes fetes-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.65) rotate(-12deg); }
+  45%, 70% { opacity: 0.82; transform: scale(1) rotate(12deg); }
+}
+
+@keyframes fetes-year-glint {
+  0% { background-position: 100% 50%; filter: brightness(1); }
+  35% { background-position: 0% 50%; filter: brightness(1.6); }
+  100% { background-position: 0% 50%; filter: brightness(1); }
+}
+
+@keyframes fetes-star-flash {
+  0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 3px rgba(255, 213, 122, 0.4)); }
+  45% { transform: scale(1.26) rotate(18deg); filter: drop-shadow(0 0 10px rgba(255, 213, 122, 0.9)); }
+}
+
+@keyframes fetes-firework {
+  0% { opacity: 0; transform: scale(0.55); }
+  24% { opacity: 0.9; }
+  100% { opacity: 0; transform: scale(1.08); }
+}
+
+@media (max-width: 800px) {
+  .fetes__hat,
+  .fetes__hangers,
+  .fetes__atmosphere,
+  .fetes__fireworks,
+  .fetes__footer-art {
+    display: none !important;
+  }
+
+  .fetes__greeting {
+    justify-content: flex-start;
+    margin-bottom: 0.45rem;
+    padding-right: 3.1rem;
+    font-size: clamp(1.25rem, 5.5vw, 1.5rem) !important;
+  }
+
+  .fetes__greeting-tail::before {
+    width: 1.15rem;
+  }
+
+  .fetes__mobile-hanger {
+    position: absolute;
+    top: -1.35rem;
+    right: 0.15rem;
+    display: flex;
+    width: 2.6rem;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .fetes__mobile-hanger .fetes__thread {
+    height: 1.15rem;
+  }
+
+  .fetes__mobile-hanger img {
+    display: block;
+    width: 2.6rem;
+    height: auto;
+    filter: drop-shadow(0 5px 8px rgba(1, 8, 24, 0.28));
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fetes__year,
+  .fetes__greeting--new-year .fetes__greeting-star,
+  .fetes__hanging,
+  .fetes__flake,
+  .fetes__snowflake,
+  .fetes__twinkle,
+  .fetes__fireworks {
+    animation: none !important;
+  }
+}

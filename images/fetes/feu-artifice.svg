@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <radialGradient id="core" cx="0" cy="0" r="1" gradientTransform="matrix(0 82 -82 0 120 120)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8D6" stop-opacity=".45"/>
+      <stop offset=".18" stop-color="#F7C85C" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#F7C85C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="120" y1="13" x2="120" y2="107" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF5C9"/>
+      <stop offset=".55" stop-color="#F7C85C"/>
+      <stop offset="1" stop-color="#D89135" stop-opacity=".16"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="42" y1="64" x2="109" y2="119" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DCEBFF"/>
+      <stop offset="1" stop-color="#83B9FF" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="86" fill="url(#core)"/>
+  <g stroke="url(#gold)" stroke-linecap="round" stroke-width="1.5">
+    <path d="M120 104V17M120 136v87M104 120H17m119 0h87"/>
+    <path d="m108 108-62-62m74 74 62 62m-74-74-62 62m74-74 62-62"/>
+    <path d="m114 104-24-77m36 93 24 77m-46-83-77 24m93-36 77-24"/>
+    <path d="m104 114-47 15m79-18 47-15m-69 8 15-47m-18 79-15 47"/>
+    <path d="m110 105-43-72m63 102 43 72m-68-73-72 43m102-63 72-43"/>
+  </g>
+  <g stroke="url(#blue)" stroke-linecap="round" stroke-width="1.2">
+    <path d="m111 109-78-30m96 42 78 30m-78-42 30-78m-42 96-30 78"/>
+    <path d="m114 110-44-44m56 56 44 44m-56-56-44 44m56-56 44-44"/>
+  </g>
+  <g fill="#FFF2BC">
+    <circle cx="120" cy="17" r="2.2"/><circle cx="120" cy="223" r="2"/>
+    <circle cx="17" cy="120" r="2"/><circle cx="223" cy="120" r="2.2"/>
+    <circle cx="58" cy="58" r="2"/><circle cx="183" cy="181" r="2"/>
+    <circle cx="63" cy="177" r="1.8"/><circle cx="181" cy="61" r="1.8"/>
+    <circle cx="91" cy="43" r="1.5"/><circle cx="151" cy="197" r="1.6"/>
+  </g>
+</svg>

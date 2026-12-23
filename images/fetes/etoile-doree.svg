@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 106" fill="none">
+  <defs>
+    <linearGradient id="gold" x1="18" y1="78" x2="75" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A96716"/>
+      <stop offset=".38" stop-color="#F4C95D"/>
+      <stop offset=".66" stop-color="#FFF0AE"/>
+      <stop offset="1" stop-color="#C38927"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(28 34 -31 25 36 42)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M41 25v-9c0-3 2-5 4-5s4 2 4 5v9" stroke="#D7AF5C" stroke-width="3"/>
+  <path d="M36 23h18v9H36z" fill="#C18A2C" stroke="#FBE8A7" stroke-width="2" rx="3"/>
+  <path d="m45 34 8 17 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2 8-17Z" fill="url(#gold)" stroke="#FFE9A0" stroke-linejoin="round" stroke-width="2"/>
+  <path d="m45 42 5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1 5-12Z" fill="url(#glow)"/>
+  <path d="M34 54c3-4 6-7 10-8" stroke="#FFF" stroke-linecap="round" stroke-opacity=".8" stroke-width="2.5"/>
+  <path d="m69 34 2 4 4 1-4 2-1 4-2-4-4-1 4-2 1-4Z" fill="#FFF2BC"/>
+</svg>
